@@ -1,0 +1,298 @@
+[
+  {
+    "id": "AG-01",
+    "title": "Authentification forte (MFA)",
+    "status": "gap",
+    "evidence": "Il n'y a pas de MFA, y compris pour l'administrateur.",
+    "rationale": "Le texte décrit une absence ou une limite sur ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-02",
+    "title": "Stockage sécurisé des mots de passe",
+    "status": "gap",
+    "evidence": "Les clients se connectent avec un e-mail et un mot de passe stockés en MD5 dans la base.",
+    "rationale": "Le texte décrit une pratique contraire à l'exigence.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-04",
+    "title": "Contrôle d'accès et moindre privilège",
+    "status": "gap",
+    "evidence": "Les rôles sont gérés dans le navigateur : un champ « role » est envoyé avec chaque requête.",
+    "rationale": "Le texte décrit une pratique contraire à l'exigence.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-05",
+    "title": "Séparation et protection des fonctions d'administration",
+    "status": "gap",
+    "evidence": "Il n'y a pas de MFA, y compris pour l'administrateur.",
+    "rationale": "Le texte décrit une absence ou une limite sur ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-06",
+    "title": "Validation des entrées et prévention des injections",
+    "status": "gap",
+    "evidence": "Les requêtes SQL sont construites par concaténation de chaînes.",
+    "rationale": "Le texte décrit une pratique contraire à l'exigence.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-07",
+    "title": "Sortie sûre (XSS) et politique CSP",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-08",
+    "title": "Protection CSRF",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-09",
+    "title": "Chiffrement des flux (TLS)",
+    "status": "gap",
+    "evidence": "Le site est servi en HTTP ;",
+    "rationale": "Le texte décrit une pratique contraire à l'exigence.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-10",
+    "title": "Chiffrement des données au repos",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-11",
+    "title": "Gestion des secrets",
+    "status": "gap",
+    "evidence": "Les identifiants de la base sont dans le fichier config.php versionné dans Git.",
+    "rationale": "Le texte décrit une pratique contraire à l'exigence.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-12",
+    "title": "Journalisation et audit",
+    "status": "gap",
+    "evidence": "Les journaux sont écrits sur le serveur, sans conservation définie.",
+    "rationale": "Le texte décrit une absence ou une limite sur ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-13",
+    "title": "Supervision, détection et indicateurs",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-14",
+    "title": "Limitation de débit et résistance au déni de service",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-15",
+    "title": "Configuration sécurisée et durcissement",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-16",
+    "title": "Gestion des composants vulnérables",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-18",
+    "title": "Sauvegarde et restauration testée",
+    "status": "partial",
+    "evidence": "Une sauvegarde de la base est faite à la main de temps en temps.",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-19",
+    "title": "Plan de réponse aux incidents et de continuité",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-22",
+    "title": "Protection des données personnelles",
+    "status": "gap",
+    "evidence": "Les commandes et adresses des clients (données personnelles) sont conservées sans limite de durée.",
+    "rationale": "Le texte décrit une pratique contraire à l'exigence.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-23",
+    "title": "Analyse de risques et modélisation des menaces",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-24",
+    "title": "Traitement sûr des fichiers téléversés",
+    "status": "gap",
+    "evidence": "Les clients peuvent téléverser une photo de profil, enregistrée telle quelle.",
+    "rationale": "Le texte décrit une pratique contraire à l'exigence.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-29",
+    "title": "Minimisation et durée de conservation",
+    "status": "gap",
+    "evidence": "Les commandes et adresses des clients (données personnelles) sont conservées sans limite de durée.",
+    "rationale": "Le texte décrit une pratique contraire à l'exigence.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-30",
+    "title": "Droits des personnes (accès, export, effacement)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-31",
+    "title": "Notification des violations de données",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-32",
+    "title": "Protection dès la conception et analyse d'impact (AIPD)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-33",
+    "title": "Sous-traitants et transferts hors UE",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-34",
+    "title": "Gestion des fournisseurs et services cloud",
+    "status": "partial",
+    "evidence": "Un serveur PHP et une base MySQL sont hébergés chez un prestataire.",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-35",
+    "title": "Politique cryptographique et gestion des clés",
+    "status": "gap",
+    "evidence": "Les clients se connectent avec un e-mail et un mot de passe stockés en MD5 dans la base.",
+    "rationale": "Le texte décrit une pratique contraire à l'exigence.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-36",
+    "title": "Continuité d'activité : impact, RTO et RPO",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-37",
+    "title": "Revue périodique des accès et départs",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-38",
+    "title": "Développement sécurisé et revue de code",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-43",
+    "title": "Politique de sécurité, rôles et responsabilités",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-44",
+    "title": "Sensibilisation et formation à la sécurité",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-45",
+    "title": "Évaluation de l'efficacité des mesures de sécurité",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-46",
+    "title": "Inventaire des actifs et classification des données",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-47",
+    "title": "Séparation des environnements et gestion des changements",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-49",
+    "title": "Gestion des erreurs et fuite d'information",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-50",
+    "title": "Logique métier et résistance à l'abus",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  }
+]

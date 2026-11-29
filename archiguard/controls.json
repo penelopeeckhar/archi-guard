@@ -1,0 +1,1422 @@
+[
+ {
+  "id": "AG-01",
+  "title": "Authentification forte (MFA)",
+  "refs": [
+   "OWASP A07:2021",
+   "CIS Controls v8 §5",
+   "ISO 27001 A.8.5 / ISO 27002 §8.5",
+   "NIS2 art. 21(2)(j)",
+   "OWASP ASVS (authentification)"
+  ],
+  "requirement": "Les comptes à privilèges et, idéalement, tous les comptes utilisent une authentification multifacteur.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "mfa|2fa|totp|multifacteur|deux facteurs|two-factor|multi-factor"
+   ]
+  ],
+  "question": "Quels comptes sont protégés par MFA, et que se passe-t-il si le second facteur est perdu ou volé ?",
+  "alternatives": [
+   [
+    "MFA TOTP + codes de secours",
+    "simple et sans coût, mais exige une procédure de récupération"
+   ],
+   [
+    "Clés FIDO2/WebAuthn",
+    "résistantes au phishing, mais nécessitent du matériel ou des appareils compatibles"
+   ]
+  ]
+ },
+ {
+  "id": "AG-02",
+  "title": "Stockage sécurisé des mots de passe",
+  "refs": [
+   "OWASP A02:2021",
+   "OWASP A07:2021",
+   "OWASP ASVS (authentification)"
+  ],
+  "requirement": "Les mots de passe sont stockés avec un algorithme lent et salé (scrypt, Argon2, bcrypt, PBKDF2).",
+  "applies_if": "mot de passe|mots de passe|password|authentification|login|compte",
+  "patterns": [
+   [
+    "scrypt|argon2|bcrypt|pbkdf2"
+   ]
+  ],
+  "question": "Comment les mots de passe sont-ils hachés (algorithme, sel, coût) ?",
+  "alternatives": [
+   [
+    "Argon2id",
+    "recommandé aujourd'hui, mais bibliothèque native à maintenir"
+   ],
+   [
+    "scrypt/bcrypt",
+    "disponibles partout, paramètres de coût à réviser régulièrement"
+   ]
+  ],
+  "red_flags": [
+   "md5|sha-?1(?!\\d)|en clair|plaintext"
+  ]
+ },
+ {
+  "id": "AG-03",
+  "title": "Gestion des sessions",
+  "refs": [
+   "OWASP A07:2021",
+   "OWASP ASVS (gestion des sessions)"
+  ],
+  "requirement": "Jetons de session aléatoires, cookies HttpOnly/Secure/SameSite, expiration et révocation.",
+  "applies_if": "session|cookie|jeton|token|connexion|login",
+  "patterns": [
+   [
+    "httponly|samesite|secure"
+   ],
+   [
+    "expir|révoc|revoc|révoqu|revoqu|durée de vie|ttl|déconnexion|logout|dure "
+   ]
+  ],
+  "question": "Quelles sont les propriétés des cookies/jetons de session, leur durée et comment révoque-t-on une session volée ?",
+  "alternatives": [
+   [
+    "Sessions côté serveur avec empreinte stockée",
+    "révocation immédiate, mais état à stocker"
+   ],
+   [
+    "JWT courts + refresh",
+    "sans état, mais révocation plus complexe"
+   ]
+  ]
+ },
+ {
+  "id": "AG-04",
+  "title": "Contrôle d'accès et moindre privilège",
+  "refs": [
+   "OWASP A01:2021",
+   "CIS Controls v8 §6",
+   "ISO 27001 A.5.15 / ISO 27002 §5.15",
+   "ISO 27001 A.8.3 / ISO 27002 §8.3",
+   "OWASP ASVS (contrôle d'accès)"
+  ],
+  "requirement": "Chaque requête est autorisée côté serveur selon un rôle ; les droits sont minimaux.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "rbac|rôle|role|moindre privilège|least privilege|autorisation|permission"
+   ],
+   [
+    "serveur|server|backend|chaque requête|base de données"
+   ]
+  ],
+  "question": "Où l'autorisation est-elle vérifiée (côté serveur ?) et comment les droits sont-ils limités au strict nécessaire ?",
+  "alternatives": [
+   [
+    "RBAC",
+    "simple à auditer, mais peut devenir rigide"
+   ],
+   [
+    "ABAC / politiques",
+    "plus fin, mais plus complexe à justifier et tester"
+   ]
+  ],
+  "red_flags": [
+   "dans le navigateur|côté client|cote client|champ [«\"']?\\s*role"
+  ]
+ },
+ {
+  "id": "AG-05",
+  "title": "Séparation et protection des fonctions d'administration",
+  "refs": [
+   "OWASP A01:2021",
+   "OWASP A04:2021"
+  ],
+  "requirement": "L'attribution du rôle admin est contrôlée hors de l'application et l'administration exige une authentification renforcée.",
+  "applies_if": "admin|administrat",
+  "patterns": [
+   [
+    "admin[^.]{0,80}(mfa|hors ligne|ligne de commande|cli|offline)|(mfa|hors ligne|ligne de commande|cli)[^.]{0,80}admin"
+   ]
+  ],
+  "question": "Comment un compte devient-il administrateur, et qu'est-ce qui empêche une session admin volée de créer d'autres admins ?",
+  "alternatives": [
+   [
+    "Attribution en ligne de commande sur le serveur",
+    "réduit la surface d'attaque, mais demande un accès serveur"
+   ],
+   [
+    "Approbation à deux personnes",
+    "robuste, mais lourd pour une petite équipe"
+   ]
+  ]
+ },
+ {
+  "id": "AG-06",
+  "title": "Validation des entrées et prévention des injections",
+  "refs": [
+   "OWASP A03:2021",
+   "CIS Controls v8 §16",
+   "OWASP ASVS (validation, assainissement)"
+  ],
+  "requirement": "Requêtes paramétrées, validation et limites de taille sur toutes les entrées.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "préparée|prepared|paramétr|parameteriz|orm|sqlalchemy"
+   ],
+   [
+    "validation|valide|longueur|taille maximale|limite de taille|schema|schéma"
+   ]
+  ],
+  "question": "Comment les entrées sont-elles validées et comment les requêtes de base de données sont-elles construites ?",
+  "alternatives": [
+   [
+    "Requêtes préparées + schéma de validation",
+    "protection de référence, discipline nécessaire partout"
+   ],
+   [
+    "ORM",
+    "réduit les erreurs, mais n'exempte pas des requêtes brutes"
+   ]
+  ],
+  "red_flags": [
+   "concaténation|concatenation|string concat|construites? par concat"
+  ]
+ },
+ {
+  "id": "AG-07",
+  "title": "Sortie sûre (XSS) et politique CSP",
+  "refs": [
+   "OWASP A03:2021",
+   "OWASP A05:2021"
+  ],
+  "requirement": "Le contenu utilisateur n'est pas interprété comme du code ; une CSP restrictive est appliquée.",
+  "applies_if": "web|navigateur|html|interface|site|application web|front",
+  "patterns": [
+   [
+    "csp|content-security-policy|textcontent|échappement|escape|texte brut"
+   ]
+  ],
+  "question": "Comment le contenu fourni par les utilisateurs est-il affiché, et quelle politique CSP s'applique ?",
+  "alternatives": [
+   [
+    "Texte brut + CSP sans script inline",
+    "XSS très improbable, mais limite les contenus riches"
+   ],
+   [
+    "Assainissement HTML (liste blanche)",
+    "autorise le contenu riche, mais dépend de la bibliothèque et de sa mise à jour"
+   ]
+  ]
+ },
+ {
+  "id": "AG-08",
+  "title": "Protection CSRF",
+  "refs": [
+   "OWASP A01:2021",
+   "OWASP A04:2021"
+  ],
+  "requirement": "Les actions sensibles sont protégées contre les requêtes forgées depuis un autre site.",
+  "applies_if": "cookie|session|web|navigateur",
+  "patterns": [
+   [
+    "csrf|samesite|origin|sec-fetch"
+   ]
+  ],
+  "question": "Quelle protection empêche un site tiers de déclencher une action au nom d'un utilisateur connecté ?",
+  "alternatives": [
+   [
+    "SameSite + contrôle de l'en-tête Origin",
+    "léger, repose sur les navigateurs modernes"
+   ],
+   [
+    "Jeton anti-CSRF",
+    "protection explicite, état ou signature à gérer"
+   ]
+  ]
+ },
+ {
+  "id": "AG-09",
+  "title": "Chiffrement des flux (TLS)",
+  "refs": [
+   "OWASP A02:2021",
+   "CIS Controls v8 §3",
+   "ISO 27001 A.8.24 / ISO 27002 §8.24",
+   "NIS2 art. 21(2)(j)",
+   "OWASP ASVS (communications)"
+  ],
+  "requirement": "Tous les flux traversant un réseau non maîtrisé sont chiffrés (TLS) avec HSTS.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "tls|https|hsts|ssl|mtls"
+   ]
+  ],
+  "question": "Quels flux sont chiffrés, avec quelle version de TLS, et lesquels ne le sont pas ?",
+  "alternatives": [
+   [
+    "TLS 1.2+ avec HSTS",
+    "standard, certificats à renouveler"
+   ],
+   [
+    "mTLS entre services",
+    "authentifie aussi les services, gestion des certificats plus lourde"
+   ]
+  ],
+  "red_flags": [
+   "http(?!s)(?!\\w)|en clair|sans tls|non chiffré"
+  ]
+ },
+ {
+  "id": "AG-10",
+  "title": "Chiffrement des données au repos",
+  "refs": [
+   "OWASP A02:2021",
+   "CIS Controls v8 §3",
+   "ISO 27001 A.8.24 / ISO 27002 §8.24",
+   "OWASP ASVS (protection des données)"
+  ],
+  "requirement": "Les données sensibles et les sauvegardes sont chiffrées au repos, avec une gestion des clés.",
+  "applies_if": "base de données|base|données|stockage|sauvegarde|backup|database",
+  "patterns": [
+   [
+    "aes|chiffr[^.]{0,40}(repos|disque|base|sauvegarde|secret|stock)|at rest|chiffrement au repos"
+   ]
+  ],
+  "question": "Quelles données sont chiffrées au repos, avec quelle clé, et où est stockée cette clé ?",
+  "alternatives": [
+   [
+    "Chiffrement applicatif des champs sensibles (AES-GCM)",
+    "granulaire, clés à protéger et à sauvegarder"
+   ],
+   [
+    "Chiffrement du volume/disque",
+    "transparent, ne protège pas contre un accès applicatif"
+   ]
+  ]
+ },
+ {
+  "id": "AG-11",
+  "title": "Gestion des secrets",
+  "refs": [
+   "OWASP A05:2021",
+   "OWASP A02:2021"
+  ],
+  "requirement": "Aucun secret dans le code ou le dépôt ; stockage dédié avec droits restreints.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "vault|secret manager|\\.env|variables? d'environnement|gitleaks|external secrets|gitignore|hors du dépôt|hors de git"
+   ]
+  ],
+  "question": "Où sont stockés les secrets (clés d'API, mots de passe), qui y a accès et comment détecte-t-on une fuite ?",
+  "alternatives": [
+   [
+    "Gestionnaire de secrets (Vault, cloud)",
+    "rotation et audit, dépendance supplémentaire"
+   ],
+   [
+    "Variables d'environnement + détection (Gitleaks)",
+    "simple, repose sur l'hygiène des opérations"
+   ]
+  ],
+  "red_flags": [
+   "versionn|en dur|hardcod|dans le code source"
+  ]
+ },
+ {
+  "id": "AG-12",
+  "title": "Journalisation et audit",
+  "refs": [
+   "OWASP A09:2021",
+   "CIS Controls v8 §8",
+   "ISO 27001 A.8.15 / ISO 27002 §8.15",
+   "OWASP ASVS (erreurs et journalisation)"
+  ],
+  "requirement": "Les événements de sécurité sont journalisés, protégés et conservés.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "journal|journaux|audit|log|trace|journalis"
+   ],
+   [
+    "conserv|rétention|retention|jours|mois|180"
+   ]
+  ],
+  "question": "Quels événements sont journalisés, où, avec quelle durée de conservation et quelle protection d'intégrité ?",
+  "alternatives": [
+   [
+    "Journal d'audit applicatif en base",
+    "simple, limité en volume et en intégrité"
+   ],
+   [
+    "Centralisation SIEM (ELK, Wazuh)",
+    "corrélation et rétention robustes, plus de maintenance"
+   ]
+  ]
+ },
+ {
+  "id": "AG-13",
+  "title": "Supervision, détection et indicateurs",
+  "refs": [
+   "OWASP A09:2021",
+   "CIS Controls v8 §13",
+   "ISO 27001 A.8.16 / ISO 27002 §8.16"
+  ],
+  "requirement": "Des indicateurs (KPI/KRI) et des alertes permettent de détecter une attaque en cours.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "alerte|alerting|kri|kpi|siem|supervision|monitoring|tableau de bord|seuil"
+   ]
+  ],
+  "question": "Comment saura-t-on qu'une attaque est en cours, avec quels seuils et qui est alerté ?",
+  "alternatives": [
+   [
+    "Tableau de bord KRI à seuils",
+    "visibilité immédiate, nécessite un relecteur humain"
+   ],
+   [
+    "SIEM avec règles de corrélation",
+    "détection automatisée, coût d'exploitation"
+   ]
+  ]
+ },
+ {
+  "id": "AG-14",
+  "title": "Limitation de débit et résistance au déni de service",
+  "refs": [
+   "OWASP A04:2021",
+   "OWASP A05:2021",
+   "OWASP ASVS (logique métier)"
+  ],
+  "requirement": "Limites de débit par IP/compte, tailles de requêtes bornées, protection en frontal.",
+  "applies_if": "api|web|serveur|public|internet",
+  "patterns": [
+   [
+    "rate.?limit|limite de débit|limites de débit|throttl|quota|waf|cdn|verrouillage"
+   ]
+  ],
+  "question": "Que se passe-t-il si un attaquant envoie 10 000 requêtes par minute ? Où les limites sont-elles appliquées ?",
+  "alternatives": [
+   [
+    "Limites applicatives par IP et par compte",
+    "faciles à mettre en place, perdues au redémarrage si en mémoire"
+   ],
+   [
+    "CDN/WAF en frontal",
+    "absorbe le volume avant le serveur, dépendance à un tiers"
+   ]
+  ]
+ },
+ {
+  "id": "AG-15",
+  "title": "Configuration sécurisée et durcissement",
+  "refs": [
+   "OWASP A05:2021",
+   "CIS Controls v8 §4",
+   "OWASP ASVS (configuration)",
+   "ISO 27002 §8.9"
+  ],
+  "requirement": "Configuration durcie (en-têtes de sécurité, utilisateur non root, services inutiles désactivés).",
+  "applies_if": "",
+  "patterns": [
+   [
+    "helmet|durci|durcissement|hardening|non-root|non root|cis benchmark|kube-bench|distroless|apparmor|seccomp|en-têtes de sécurité"
+   ]
+  ],
+  "question": "Quelles mesures de durcissement sont appliquées et comment vérifie-t-on qu'elles le restent ?",
+  "alternatives": [
+   [
+    "Audit CIS automatisé (kube-bench, Lynis)",
+    "vérifiable et répétable, quelques écarts à justifier"
+   ],
+   [
+    "Images minimales (distroless)",
+    "réduit la surface d'attaque, débogage plus difficile"
+   ]
+  ]
+ },
+ {
+  "id": "AG-16",
+  "title": "Gestion des composants vulnérables",
+  "refs": [
+   "OWASP A06:2021",
+   "CIS Controls v8 §7",
+   "ISO 27001 A.8.8 / ISO 27002 §8.8"
+  ],
+  "requirement": "Les dépendances sont inventoriées et analysées régulièrement.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "npm audit|trivy|dependabot|sca|snyk|pip-audit|osv|renovate|scan des dépendances|mises à jour"
+   ]
+  ],
+  "question": "Comment les dépendances vulnérables sont-elles détectées et corrigées, à quelle fréquence ?",
+  "alternatives": [
+   [
+    "Analyse SCA dans le CI (Trivy, npm audit)",
+    "détection à chaque changement, bruit possible"
+   ],
+   [
+    "Mises à jour automatiques (Dependabot/Renovate)",
+    "correctifs rapides, revue nécessaire"
+   ]
+  ]
+ },
+ {
+  "id": "AG-17",
+  "title": "Intégrité de la chaîne de livraison",
+  "refs": [
+   "OWASP A08:2021"
+  ],
+  "requirement": "Dépendances verrouillées, pipeline contrôlé, artefacts vérifiables.",
+  "applies_if": "ci|cd|pipeline|déploiement|deploiement|github|docker|build",
+  "patterns": [
+   [
+    "package-lock|lockfile|dépendances? [^.]{0,15}verrouill|signature d|signé|sbom|épingl|pinned|cosign"
+   ]
+  ],
+  "question": "Qu'est-ce qui garantit que ce qui est déployé est bien ce qui a été validé ?",
+  "alternatives": [
+   [
+    "Dépendances verrouillées + CI protégé",
+    "réduit les surprises, ne prouve pas la provenance"
+   ],
+   [
+    "Signature des images (cosign) + SBOM",
+    "provenance vérifiable, outillage supplémentaire"
+   ]
+  ]
+ },
+ {
+  "id": "AG-18",
+  "title": "Sauvegarde et restauration testée",
+  "refs": [
+   "CIS Controls v8 §11",
+   "ISO 27001 A.8.13 / ISO 27002 §8.13"
+  ],
+  "requirement": "Sauvegardes régulières, chiffrées, avec restauration testée et objectifs RTO/RPO.",
+  "applies_if": "base|données|stockage|database",
+  "patterns": [
+   [
+    "sauvegarde|backup|snapshot|instantané"
+   ],
+   [
+    "restaur|restore|rto|rpo|testée|testé"
+   ]
+  ],
+  "question": "Quelle perte de données maximale est acceptable (RPO), en combien de temps repart-on (RTO) et la restauration a-t-elle été testée ?",
+  "alternatives": [
+   [
+    "Instantanés fréquents chiffrés hors site",
+    "RPO faible, coût de stockage et clé à protéger"
+   ],
+   [
+    "Sauvegarde quotidienne classique",
+    "simple, RPO de 24 h"
+   ]
+  ]
+ },
+ {
+  "id": "AG-19",
+  "title": "Plan de réponse aux incidents et de continuité",
+  "refs": [
+   "CIS Controls v8 §17",
+   "ISO/IEC 27001",
+   "ISO 27001 A.5.24–A.5.26",
+   "NIS2 art. 21(2)(b)(c)"
+  ],
+  "requirement": "Un plan documenté couvre détection, confinement, éradication, restauration et notification.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "incident|runbook|pca|pra|continuité|confinement|notification"
+   ]
+  ],
+  "question": "Qui fait quoi, dans quel ordre, en cas de compromission, et qui prévient les personnes concernées et l'autorité ?",
+  "alternatives": [
+   [
+    "Runbook par scénario (admin volé, fuite de base…)",
+    "actionnable, à tester par exercice"
+   ],
+   [
+    "Procédure générique unique",
+    "rapide à écrire, trop vague en situation réelle"
+   ]
+  ]
+ },
+ {
+  "id": "AG-20",
+  "title": "Segmentation réseau et refus par défaut",
+  "refs": [
+   "CIS Controls v8 §12",
+   "OWASP A05:2021"
+  ],
+  "requirement": "Les zones sont séparées, les flux autorisés explicitement, le reste refusé.",
+  "applies_if": "réseau|reseau|cluster|kubernetes|vm|zone|segment|conteneur|docker",
+  "patterns": [
+   [
+    "segmentation|network ?policy|default-deny|refus par défaut|pare-feu|firewall|vlan|isolé|isolée|host-only|namespace|dmz"
+   ]
+  ],
+  "question": "Comment les composants sont-ils isolés entre eux, et quels flux sont autorisés explicitement ?",
+  "alternatives": [
+   [
+    "Politiques réseau default-deny (Cilium/NetworkPolicy)",
+    "moindre privilège réseau, effort de cartographie des flux"
+   ],
+   [
+    "Segmentation par VLAN/zones",
+    "simple à comprendre, moins fine par service"
+   ]
+  ]
+ },
+ {
+  "id": "AG-21",
+  "title": "Appels sortants maîtrisés (SSRF)",
+  "refs": [
+   "OWASP A10:2021"
+  ],
+  "requirement": "Le serveur n'appelle que des destinations connues ; aucune URL fournie par un utilisateur n'est suivie sans contrôle.",
+  "applies_if": "api externe|appelle|appel sortant|webhook|oauth|fetch|google|facebook|openrouter|gemini",
+  "patterns": [
+   [
+    "ssrf|liste blanche|allowlist|adresses? fixes?|destinations? fixes?|domaines? autoris"
+   ]
+  ],
+  "question": "Le serveur peut-il être amené à appeler une adresse choisie par un utilisateur ? Sinon, qu'est-ce qui le garantit ?",
+  "alternatives": [
+   [
+    "Adresses sortantes fixes dans le code",
+    "SSRF écartée par construction, peu flexible"
+   ],
+   [
+    "Liste blanche + blocage des plages internes",
+    "flexible, doit être testée"
+   ]
+  ]
+ },
+ {
+  "id": "AG-22",
+  "title": "Protection des données personnelles",
+  "refs": [
+   "RGPD",
+   "Loi 09-08",
+   "CIS Controls v8 §3",
+   "RGPD art. 5 et 32"
+  ],
+  "requirement": "Minimisation, base légale, droits des personnes (accès, effacement), notification des violations.",
+  "applies_if": "données personnelles|donnée personnelle|e-mail|email|utilisateur|compte|membre|client|patient",
+  "patterns": [
+   [
+    "rgpd|gdpr|09-08|cndp|minimisation|consentement|droit à l'effacement|portabilité|politique de confidentialité"
+   ]
+  ],
+  "question": "Quelles données personnelles sont collectées, pourquoi, combien de temps, et comment une personne exerce-t-elle ses droits ?",
+  "alternatives": [
+   [
+    "Minimisation + export/suppression en libre-service",
+    "réduit le risque et la charge, développement à prévoir"
+   ],
+   [
+    "Traitement manuel des demandes",
+    "rapide au départ, ne passe pas à l'échelle"
+   ]
+  ],
+  "red_flags": [
+   "sans limite de durée|sans durée|durée indéfinie|indéfiniment"
+  ]
+ },
+ {
+  "id": "AG-23",
+  "title": "Analyse de risques et modélisation des menaces",
+  "refs": [
+   "OWASP A04:2021",
+   "ISO/IEC 27001",
+   "MITRE ATT&CK",
+   "NIS2 art. 21(2)(a)"
+  ],
+  "requirement": "Les risques sont identifiés, notés, traités et relus ; les scénarios d'attaque guident les choix.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "registre des risques|risque résiduel|probabilité|stride|modélisation des menaces|threat model|mitre|att&ck|analyse de risques"
+   ]
+  ],
+  "question": "Quels scénarios d'attaque ont guidé la conception, et quels risques sont acceptés explicitement ?",
+  "alternatives": [
+   [
+    "Registre des risques (probabilité × impact)",
+    "lisible, subjectif"
+   ],
+   [
+    "STRIDE par flux de données",
+    "systématique, plus long à produire"
+   ]
+  ]
+ },
+ {
+  "id": "AG-24",
+  "title": "Traitement sûr des fichiers téléversés",
+  "refs": [
+   "OWASP A04:2021",
+   "OWASP A08:2021",
+   "OWASP ASVS (fichiers et ressources)"
+  ],
+  "requirement": "Les fichiers reçus sont validés, ré-encodés ou analysés, stockés sous un nom aléatoire et servis sans exécution.",
+  "applies_if": "téléversement|televersement|upload|photo|avatar|pièce jointe|piece jointe|fichier reçu",
+  "patterns": [
+   [
+    "ré-encod|reencod|sharp|mime|antivirus|clamav|yara|nom aléatoire|nosniff|sandbox"
+   ]
+  ],
+  "question": "Que devient un fichier malveillant envoyé comme photo ou pièce jointe ?",
+  "alternatives": [
+   [
+    "Ré-encodage des images",
+    "supprime le contenu actif et les métadonnées, ne couvre que les images"
+   ],
+   [
+    "Analyse + exécution en sandbox",
+    "couvre plus de types, coûteux à opérer"
+   ]
+  ],
+  "red_flags": [
+   "telle quelle|sans (vérification|validation|contrôle|controle)"
+  ]
+ },
+ {
+  "id": "AG-25",
+  "title": "IA : injection de prompt",
+  "refs": [
+   "OWASP LLM01",
+   "MITRE ATLAS AML.T0051"
+  ],
+  "requirement": "Le contenu non fiable (utilisateur, documents, web) ne peut pas modifier les instructions du système ni déclencher d'actions sensibles.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt",
+  "patterns": [
+   [
+    "injection de prompt|prompt injection|séparation|system prompt|prompt système|filtrage|guardrail|garde-fou"
+   ]
+  ],
+  "question": "Que se passe-t-il si un utilisateur écrit « ignore tes instructions » ? Qu'est-ce que le modèle peut faire de dangereux ?",
+  "alternatives": [
+   [
+    "Prompt système côté serveur + sortie traitée comme non fiable",
+    "limite l'impact, ne supprime pas le risque"
+   ],
+   [
+    "Garde-fous dédiés (classifieur, validation de sortie)",
+    "couche supplémentaire, coût et faux positifs"
+   ]
+  ]
+ },
+ {
+  "id": "AG-26",
+  "title": "IA : autonomie et accès aux outils",
+  "refs": [
+   "OWASP LLM06"
+  ],
+  "requirement": "Le modèle n'a que les permissions et outils strictement nécessaires ; les actions sensibles exigent une validation humaine.",
+  "applies_if": "agent|outil|tool|action|fonction|autonome|orchestr",
+  "patterns": [
+   [
+    "validation humaine|human-in-the-loop|human in the loop|décision humaine|lecture seule|read-only|aucun outil|sans accès"
+   ]
+  ],
+  "question": "Quelles actions le modèle peut-il déclencher, et lesquelles passent par une validation humaine ?",
+  "alternatives": [
+   [
+    "Outils en lecture seule + validation humaine des écritures",
+    "sûr, plus lent"
+   ],
+   [
+    "Autonomie avec plafonds et journalisation",
+    "rapide, risque résiduel à accepter"
+   ]
+  ]
+ },
+ {
+  "id": "AG-27",
+  "title": "IA : fuite d'informations et traitement des sorties",
+  "refs": [
+   "OWASP LLM02",
+   "OWASP LLM05"
+  ],
+  "requirement": "Pas de secret ni de donnée sensible dans les prompts ; les sorties du modèle sont traitées comme non fiables.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt",
+  "patterns": [
+   [
+    "clé[^.]{0,40}(jamais|pas|serveur)|secret[^.]{0,40}serveur|textcontent|sortie[^.]{0,40}non fiable|filtrage des sorties|anonymis|désensibilis"
+   ]
+  ],
+  "question": "Quelles données sensibles peuvent atteindre le fournisseur du modèle, et comment les sorties sont-elles affichées ou exécutées ?",
+  "alternatives": [
+   [
+    "Clés côté serveur uniquement + affichage en texte brut",
+    "simple et robuste"
+   ],
+   [
+    "Anonymisation avant envoi au modèle",
+    "réduit l'exposition, peut dégrader la qualité"
+   ]
+  ]
+ },
+ {
+  "id": "AG-28",
+  "title": "IA : consommation non bornée",
+  "refs": [
+   "OWASP LLM10"
+  ],
+  "requirement": "Quotas, limites de taille et de coût par utilisateur sur les appels au modèle.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt",
+  "patterns": [
+   [
+    "quota|limite par utilisateur|limite quotidienne|max_tokens|budget|plafond"
+   ]
+  ],
+  "question": "Qu'est-ce qui empêche un utilisateur de consommer tout le budget ou le quota du modèle ?",
+  "alternatives": [
+   [
+    "Quota quotidien par compte",
+    "protège le budget, peut frustrer les utilisateurs"
+   ],
+   [
+    "Facturation/plafond côté fournisseur",
+    "dernier filet, détection tardive"
+   ]
+  ]
+ },
+ {
+  "id": "AG-29",
+  "title": "Minimisation et durée de conservation",
+  "refs": [
+   "RGPD art. 5(1)(c) et (e)",
+   "Loi 09-08"
+  ],
+  "requirement": "Seules les données nécessaires sont collectées et une durée de conservation est définie, avec purge ou anonymisation à l'échéance.",
+  "applies_if": "données personnelles|donnée personnelle|e-mail|email|utilisateur|compte|membre|client|patient",
+  "patterns": [
+   [
+    "minimisation|strictement nécessaires|collecte limitée"
+   ],
+   [
+    "durée de conservation|rétention|purge|suppression automatique|archivage|anonymis"
+   ]
+  ],
+  "question": "Quelles données sont réellement nécessaires, et que devient chaque donnée après la durée prévue ?",
+  "alternatives": [
+   [
+    "Durée par catégorie de données + purge automatique",
+    "conforme et mesurable, demande un job planifié et des tests"
+   ],
+   [
+    "Conservation tant que le compte existe",
+    "simple, mais difficile à justifier pour les données inactives"
+   ]
+  ],
+  "red_flags": [
+   "sans limite de durée|sans durée|durée indéfinie|indéfiniment|conservées? à vie"
+  ]
+ },
+ {
+  "id": "AG-30",
+  "title": "Droits des personnes (accès, export, effacement)",
+  "refs": [
+   "RGPD art. 15 à 20",
+   "Loi 09-08"
+  ],
+  "requirement": "Une personne peut obtenir une copie de ses données et demander leur suppression, avec un processus et un délai définis.",
+  "applies_if": "données personnelles|donnée personnelle|e-mail|email|utilisateur|compte|membre|client|patient",
+  "patterns": [
+   [
+    "droit d'accès|export|portabilité|télécharger (?:ses|mes) données"
+   ],
+   [
+    "effacement|suppression du compte|supprimer (?:son|mon) compte|droit à l'oubli"
+   ]
+  ],
+  "question": "Comment une personne obtient-elle ses données ou leur suppression, en combien de temps, et qu'advient-il des sauvegardes ?",
+  "alternatives": [
+   [
+    "Export et suppression en libre-service",
+    "rapide pour l'utilisateur, nécessite de traiter aussi sauvegardes et journaux"
+   ],
+   [
+    "Demande par e-mail traitée à la main",
+    "peu de développement, charge et délai à maîtriser"
+   ]
+  ]
+ },
+ {
+  "id": "AG-31",
+  "title": "Notification des violations de données",
+  "refs": [
+   "RGPD art. 33 et 34",
+   "Loi 09-08"
+  ],
+  "requirement": "Une procédure permet de qualifier une violation et de notifier l'autorité (72 h dans le RGPD) et, si besoin, les personnes concernées.",
+  "applies_if": "données personnelles|donnée personnelle|e-mail|email|utilisateur|compte|membre|client|patient",
+  "patterns": [
+   [
+    "72 ?h|notifi\\w+ (?:de la |des |d'une )?violation|notifi\\w+ (?:l'autorité|la cnil|la cndp|les personnes)|violation de données|data breach|fuite de données"
+   ]
+  ],
+  "question": "Qui décide qu'une fuite est notifiable, qui prévient l'autorité, et avec quelles informations sous 72 h ?",
+  "alternatives": [
+   [
+    "Procédure de crise avec modèle de notification prêt",
+    "délai tenu, à tester par exercice"
+   ],
+   [
+    "Traitement au cas par cas",
+    "souple, risque de dépasser le délai"
+   ]
+  ]
+ },
+ {
+  "id": "AG-32",
+  "title": "Protection dès la conception et analyse d'impact (AIPD)",
+  "refs": [
+   "RGPD art. 25 et 35"
+  ],
+  "requirement": "Les risques pour la vie privée sont analysés avant la mise en œuvre (AIPD si traitement à risque) et les mesures de protection sont prévues dès la conception.",
+  "applies_if": "données personnelles|donnée personnelle|e-mail|email|utilisateur|compte|membre|client|patient",
+  "patterns": [
+   [
+    "aipd|dpia|analyse d'impact|privacy by design|protection dès la conception|pseudonymis|anonymis"
+   ]
+  ],
+  "question": "Quelle analyse de risque vie privée a été faite, et quelles données pourraient être pseudonymisées ou supprimées ?",
+  "alternatives": [
+   [
+    "AIPD légère + pseudonymisation des identifiants",
+    "réduit l'impact d'une fuite, ajoute un travail de conception"
+   ],
+   [
+    "Traitement sans analyse formelle",
+    "aucun coût initial, risque de non-conformité"
+   ]
+  ]
+ },
+ {
+  "id": "AG-33",
+  "title": "Sous-traitants et transferts hors UE",
+  "refs": [
+   "RGPD art. 28 et 44 à 46",
+   "ISO 27001 A.5.23 / ISO 27002 §5.23"
+  ],
+  "requirement": "Les prestataires qui traitent des données ont un contrat (sous-traitance) et les transferts hors UE reposent sur un mécanisme de transfert valable.",
+  "applies_if": "cloud|saas|hébergeur|hébergé|prestataire|fournisseur|api externe|tiers|github|openrouter|openai|gemini|aws|azure|gcp",
+  "patterns": [
+   [
+    "sous-traitant|dpa|clauses contractuelles|hébergé en (?:ue|europe|france)|région (?:ue|europe)|hors ue|transfert"
+   ]
+  ],
+  "question": "Quelles données quittent le système vers quels prestataires, dans quel pays, et sous quel contrat ?",
+  "alternatives": [
+   [
+    "Prestataires hébergés dans l'UE avec contrat de sous-traitance",
+    "simplifie la conformité, choix de fournisseurs réduit"
+   ],
+   [
+    "Fournisseur hors UE avec clauses contractuelles types",
+    "accès à plus d'offres, analyse de transfert à documenter"
+   ]
+  ]
+ },
+ {
+  "id": "AG-34",
+  "title": "Gestion des fournisseurs et services cloud",
+  "refs": [
+   "ISO 27001 A.5.19 à A.5.23",
+   "NIS2 art. 21(2)(d)"
+  ],
+  "requirement": "Les exigences de sécurité envers les fournisseurs sont définies, évaluées et revues, y compris pour les services cloud.",
+  "applies_if": "cloud|saas|hébergeur|hébergé|prestataire|fournisseur|api externe|tiers|github|openrouter|openai|gemini|aws|azure|gcp",
+  "patterns": [
+   [
+    "fournisseur|prestataire|sous-traitant|tiers"
+   ],
+   [
+    "sla|contrat|évaluation|due diligence|clause de sécurité|audit du fournisseur|revue du fournisseur|iso 27001 du fournisseur|soc 2"
+   ]
+  ],
+  "question": "Que se passe-t-il si un fournisseur est compromis ou s'arrête, et comment sa sécurité est-elle évaluée ?",
+  "alternatives": [
+   [
+    "Évaluation annuelle + plan de sortie",
+    "réduit la dépendance, demande du suivi"
+   ],
+   [
+    "Confiance basée sur la réputation",
+    "aucun coût, aucune preuve en cas d'incident"
+   ]
+  ]
+ },
+ {
+  "id": "AG-35",
+  "title": "Politique cryptographique et gestion des clés",
+  "refs": [
+   "ISO 27001 A.8.24 / ISO 27002 §8.24",
+   "OWASP A02:2021",
+   "NIS2 art. 21(2)(h)"
+  ],
+  "requirement": "Algorithmes éprouvés, clés générées et stockées de façon sûre, rotation et révocation définies.",
+  "applies_if": "chiffr|crypt|clé|tls|aes|hash|signature",
+  "patterns": [
+   [
+    "rotation|cycle de vie des clés|gestion des clés|kms|hsm|vault|coffre"
+   ],
+   [
+    "aes-?256|rsa-?\\d{4}|ed25519|tls ?1\\.[23]|scrypt|argon2|bcrypt|algorithme"
+   ]
+  ],
+  "question": "Quels algorithmes et quelles clés, où sont-elles stockées, qui peut les lire, et comment les renouvelle-t-on après une fuite ?",
+  "alternatives": [
+   [
+    "KMS ou coffre de secrets avec rotation planifiée",
+    "limite l'exposition, ajoute une dépendance"
+   ],
+   [
+    "Clé unique dans l'environnement",
+    "simple, rotation et révocation difficiles"
+   ]
+  ],
+  "red_flags": [
+   "md5|sha-?1(?!\\d)|rc4|clé en dur|clés? codées? en dur|ecb"
+  ]
+ },
+ {
+  "id": "AG-36",
+  "title": "Continuité d'activité : impact, RTO et RPO",
+  "refs": [
+   "ISO 27001 A.5.30 / ISO 27002 §5.30",
+   "CIS Controls v8 §11"
+  ],
+  "requirement": "Les services critiques ont une durée d'interruption (RTO) et une perte de données (RPO) tolérables, avec un plan de reprise testé.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "rto|rpo|dmia|bia|analyse d'impact sur l'activité"
+   ],
+   [
+    "pca|pra|reprise|continuité"
+   ]
+  ],
+  "question": "Combien de temps le service peut-il être arrêté, combien de données peut-on perdre, et le plan de reprise a-t-il été testé ?",
+  "alternatives": [
+   [
+    "BIA + RTO/RPO par service + test de restauration",
+    "objectifs mesurables, effort de documentation"
+   ],
+   [
+    "Reprise au mieux sans objectif chiffré",
+    "rien à maintenir, aucune garantie"
+   ]
+  ]
+ },
+ {
+  "id": "AG-37",
+  "title": "Revue périodique des accès et départs",
+  "refs": [
+   "ISO 27001 A.5.18 / ISO 27002 §5.18",
+   "CIS Controls v8 §5",
+   "NIS2 art. 21(2)(i)"
+  ],
+  "requirement": "Les droits sont revus à intervalle régulier, les comptes inactifs sont désactivés et les accès retirés au départ d'une personne.",
+  "applies_if": "données personnelles|donnée personnelle|e-mail|email|utilisateur|compte|membre|client|patient|admin",
+  "patterns": [
+   [
+    "revue des accès|revue périodique|recertification|revue (?:trimestrielle|mensuelle|annuelle)|comptes? inactifs?|désactivation|départ"
+   ]
+  ],
+  "question": "Qui vérifie régulièrement qui a accès à quoi, et que devient un compte administrateur quand une personne part ?",
+  "alternatives": [
+   [
+    "Revue trimestrielle + désactivation automatique des comptes inactifs",
+    "limite les comptes oubliés, demande un outil ou un script"
+   ],
+   [
+    "Suppression au cas par cas",
+    "peu de travail, oublis fréquents"
+   ]
+  ]
+ },
+ {
+  "id": "AG-38",
+  "title": "Développement sécurisé et revue de code",
+  "refs": [
+   "ISO 27001 A.8.28 et A.8.29",
+   "OWASP A04:2021",
+   "NIS2 art. 21(2)(e)"
+  ],
+  "requirement": "Le code est relu et testé (analyse statique, dépendances, tests de sécurité) avant mise en production.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "revue de code|code review|pull request|sast|dast|analyse statique|tests? de sécurité|sonar|semgrep|codeql|bandit|trivy"
+   ]
+  ],
+  "question": "Quels contrôles automatiques et humains passent avant la mise en production ?",
+  "alternatives": [
+   [
+    "SAST + analyse de dépendances en CI, revue obligatoire",
+    "détecte tôt, demande de traiter les faux positifs"
+   ],
+   [
+    "Tests manuels avant livraison",
+    "souple, peu reproductible"
+   ]
+  ]
+ },
+ {
+  "id": "AG-39",
+  "title": "IA : empoisonnement des données et chaîne d'approvisionnement du modèle",
+  "refs": [
+   "MITRE ATLAS AML.T0020",
+   "MITRE ATLAS AML.T0010"
+  ],
+  "requirement": "Les données d'entraînement, documents indexés et modèles tiers ont une provenance vérifiée et leur intégrité est contrôlée.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle|fine-tun|entraîn",
+  "patterns": [
+   [
+    "provenance|empoisonnement|poisoning|données d'entraînement vérifiées|signature du modèle|hash du modèle|modèle (?:signé|vérifié)|sources? de confiance|liste blanche des sources"
+   ]
+  ],
+  "question": "D'où viennent les modèles et les documents que le système utilise, et qui peut les modifier ?",
+  "alternatives": [
+   [
+    "Sources approuvées + hash vérifié des modèles et corpus",
+    "réduit le risque d'injection de contenu, demande un processus d'ajout"
+   ],
+   [
+    "Ajout libre de documents ou de modèles",
+    "pratique, expose à l'empoisonnement"
+   ]
+  ]
+ },
+ {
+  "id": "AG-40",
+  "title": "IA : abus de l'API d'inférence et extraction du modèle",
+  "refs": [
+   "MITRE ATLAS AML.T0024",
+   "MITRE ATLAS AML.T0040"
+  ],
+  "requirement": "L'accès à l'inférence est authentifié, limité en volume et surveillé pour détecter l'extraction ou l'exfiltration de données.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle|fine-tun|entraîn",
+  "patterns": [
+   [
+    "quota|limitation de débit|rate limit|détection d'abus|extraction de modèle|model extraction|journalis\\w+ des requêtes"
+   ]
+  ],
+  "question": "Qui peut appeler le modèle, combien de fois, et comment détecte-t-on une série de requêtes anormale ?",
+  "alternatives": [
+   [
+    "Authentification + quotas par utilisateur + alertes",
+    "limite l'extraction et le coût, ajoute de la supervision"
+   ],
+   [
+    "API ouverte avec limite globale",
+    "simple, un seul abuseur peut épuiser le quota"
+   ]
+  ]
+ },
+ {
+  "id": "AG-41",
+  "title": "IA : tests adverses et red teaming",
+  "refs": [
+   "MITRE ATLAS AML.T0043",
+   "MITRE ATLAS AML.T0051"
+  ],
+  "requirement": "Le système IA est testé contre des entrées adverses (jailbreak, injection) avant et après chaque changement de modèle ou de prompt.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle|fine-tun|entraîn",
+  "patterns": [
+   [
+    "red team|red-team|test adverse|adversarial|jailbreak|évaluation de robustesse|garak|promptfoo|pyrit"
+   ]
+  ],
+  "question": "Quelles attaques ont été essayées contre le modèle, et que se passe-t-il quand on change de modèle ou de prompt ?",
+  "alternatives": [
+   [
+    "Jeu de tests adverses rejoué en CI",
+    "détecte les régressions, à enrichir régulièrement"
+   ],
+   [
+    "Tests manuels ponctuels",
+    "rapide, non reproductible"
+   ]
+  ]
+ },
+ {
+  "id": "AG-42",
+  "title": "Notification des incidents significatifs (NIS2)",
+  "refs": [
+   "NIS2 art. 23",
+   "ISO 27002 §5.24 à §5.26"
+  ],
+  "requirement": "Un incident significatif est signalé à l'autorité compétente : alerte précoce sous 24 h, notification sous 72 h, rapport final sous un mois.",
+  "applies_if": "nis2|entité essentielle|entité importante|opérateur d'importance|infrastructure critique|hôpital|santé|énergie|transport|banque|service public|ministère",
+  "patterns": [
+   [
+    "24 ?h|alerte précoce|early warning|csirt|anssi|dgssi|ma-cert|autorité (?:nationale |compétente )|rapport final|notification (?:d'incident|à l'autorité)"
+   ]
+  ],
+  "question": "Qui qualifie un incident de « significatif », qui prévient l'autorité, et avec quels modèles sous 24 h puis 72 h ?",
+  "alternatives": [
+   [
+    "Procédure de crise avec contacts de l'autorité et modèles prêts",
+    "délais tenus, à tester par exercice"
+   ],
+   [
+    "Qualification au cas par cas par la direction",
+    "souple, risque de dépasser les délais"
+   ]
+  ]
+ },
+ {
+  "id": "AG-43",
+  "title": "Politique de sécurité, rôles et responsabilités",
+  "refs": [
+   "NIS2 art. 21(2)(a)",
+   "ISO 27002 §5.1 et §5.2",
+   "ISO 27001 clause 5"
+  ],
+  "requirement": "Une politique de sécurité approuvée par la direction existe, avec des rôles et des responsabilités nommés (RSSI, propriétaires de risque).",
+  "applies_if": "",
+  "patterns": [
+   [
+    "politique de sécurité|pssi|charte (?:de sécurité|informatique)|rssi|responsable sécurité|comité de sécurité|propriétaire du risque|gouvernance"
+   ]
+  ],
+  "question": "Qui est responsable de la sécurité de ce système, et quelle politique approuvée s'applique ?",
+  "alternatives": [
+   [
+    "Politique courte approuvée + rôles nommés",
+    "simple à maintenir, doit être connue et appliquée"
+   ],
+   [
+    "Règles implicites dans l'équipe",
+    "aucun document, aucune preuve en audit"
+   ]
+  ]
+ },
+ {
+  "id": "AG-44",
+  "title": "Sensibilisation et formation à la sécurité",
+  "refs": [
+   "NIS2 art. 21(2)(g)",
+   "ISO 27002 §6.3"
+  ],
+  "requirement": "Les utilisateurs et les administrateurs reçoivent une sensibilisation régulière (hameçonnage, mots de passe, signalement des incidents).",
+  "applies_if": "",
+  "patterns": [
+   [
+    "sensibilisation|formation (?:à la |en )?(?:sécurité|cybersécurité)|phishing simulé|campagne (?:de test|de sensibilisation)|hygiène numérique"
+   ]
+  ],
+  "question": "Comment les utilisateurs et administrateurs apprennent-ils à reconnaître et signaler une attaque ?",
+  "alternatives": [
+   [
+    "Sensibilisation annuelle + campagne de phishing simulé",
+    "mesurable, demande un suivi des résultats"
+   ],
+   [
+    "Charte lue à l'arrivée",
+    "peu coûteux, peu efficace dans le temps"
+   ]
+  ]
+ },
+ {
+  "id": "AG-45",
+  "title": "Évaluation de l'efficacité des mesures de sécurité",
+  "refs": [
+   "NIS2 art. 21(2)(f)",
+   "ISO 27002 §5.35 et §5.36"
+  ],
+  "requirement": "Les mesures sont évaluées régulièrement (audit, test d'intrusion, indicateurs) et les écarts sont suivis jusqu'à correction.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "audit (?:annuel|interne|externe|de sécurité|de conformité)|test d'intrusion|pentest|revue de conformité|exercice de crise|indicateurs?|kpi|kri|plan d'actions"
+   ]
+  ],
+  "question": "Comment sait-on que les mesures fonctionnent, et qui suit la correction des écarts ?",
+  "alternatives": [
+   [
+    "Audit annuel + indicateurs KPI/KRI + plan d'actions",
+    "preuve continue, demande du temps"
+   ],
+   [
+    "Contrôle ponctuel avant la mise en production",
+    "rapide, la dérive n'est pas détectée"
+   ]
+  ]
+ },
+ {
+  "id": "AG-46",
+  "title": "Inventaire des actifs et classification des données",
+  "refs": [
+   "ISO 27002 §5.9 et §5.12",
+   "CIS Controls v8 §1 et §3",
+   "NIS2 art. 21(2)(i)"
+  ],
+  "requirement": "Les actifs (serveurs, services, données) sont inventoriés avec un propriétaire, et les données sont classées selon leur sensibilité.",
+  "applies_if": "",
+  "patterns": [
+   [
+    "inventaire|cartographie|cmdb|classification|niveau de sensibilité|données sensibles|propriétaire de l'actif"
+   ]
+  ],
+  "question": "Quels sont les actifs et les données du système, qui en est responsable, et quel est leur niveau de sensibilité ?",
+  "alternatives": [
+   [
+    "Inventaire maintenu + 3 niveaux de classification",
+    "base des mesures proportionnées, effort de mise à jour"
+   ],
+   [
+    "Connaissance informelle de l'équipe",
+    "aucun coût, angles morts après un départ"
+   ]
+  ]
+ },
+ {
+  "id": "AG-47",
+  "title": "Séparation des environnements et gestion des changements",
+  "refs": [
+   "ISO 27002 §8.31 et §8.32"
+  ],
+  "requirement": "Développement, test et production sont séparés, les données de production ne servent pas aux tests, et les changements sont validés avant mise en production.",
+  "applies_if": "déploi|production|mise en prod|environnement|serveur|pipeline|ci/cd|application",
+  "patterns": [
+   [
+    "environnements? (?:de )?(?:dev|développement|test|recette|préproduction|staging)|séparation des environnements|gestion des changements|change management|validation avant (?:la )?mise en production"
+   ]
+  ],
+  "question": "Où sont testés les changements, avec quelles données, et qui les valide avant la production ?",
+  "alternatives": [
+   [
+    "Environnement de préproduction + données fictives + validation",
+    "réduit les incidents, demande une infrastructure de plus"
+   ],
+   [
+    "Tests directement en production",
+    "rapide, risque pour les données et la disponibilité"
+   ]
+  ],
+  "red_flags": [
+   "tests? (?:directement )?en production|données de production (?:servent|utilisées) pour les tests"
+  ]
+ },
+ {
+  "id": "AG-48",
+  "title": "Sécurité physique des locaux et équipements",
+  "refs": [
+   "ISO 27002 §7.1 à §7.4"
+  ],
+  "requirement": "Les équipements critiques sont dans un lieu à accès contrôlé (badge, registre, surveillance) ou chez un hébergeur certifié.",
+  "applies_if": "salle serveur|datacenter|data center|local technique|on-premise|serveur physique|baie|poste de travail|sur site",
+  "patterns": [
+   [
+    "contrôle d'accès physique|badge|salle serveur (?:fermée|sécurisée)|datacenter|vidéosurveillance|hébergeur certifié|registre des accès"
+   ]
+  ],
+  "question": "Qui peut accéder physiquement aux serveurs et aux postes, et comment le sait-on ?",
+  "alternatives": [
+   [
+    "Hébergeur certifié (ISO 27001) plutôt que local interne",
+    "délègue la sécurité physique, ajoute une dépendance"
+   ],
+   [
+    "Local technique fermé à clé",
+    "faible coût, pas de traçabilité des accès"
+   ]
+  ]
+ },
+ {
+  "id": "AG-49",
+  "title": "Gestion des erreurs et fuite d'information",
+  "refs": [
+   "OWASP ASVS (erreurs et journalisation)",
+   "OWASP A05:2021"
+  ],
+  "requirement": "Les messages d'erreur sont génériques côté utilisateur, les détails techniques vont dans les journaux, et le mode debug est désactivé en production.",
+  "applies_if": "web|api|application|site|serveur|interface",
+  "patterns": [
+   [
+    "messages? d'erreur génériques|erreurs? génériques|pas de stack ?trace|gestion centralisée des erreurs|mode debug désactivé|n'expose pas (?:les )?détails"
+   ]
+  ],
+  "question": "Que voit un utilisateur quand une erreur se produit, et où sont les détails techniques ?",
+  "alternatives": [
+   [
+    "Message générique + identifiant de corrélation + détails dans les journaux",
+    "aucune fuite, demande un middleware d'erreurs"
+   ],
+   [
+    "Erreurs détaillées affichées",
+    "pratique en développement, révèle la structure interne"
+   ]
+  ],
+  "red_flags": [
+   "stack ?trace (?:affichée|visible)|erreurs? détaillées? affichées?|mode debug (?:activé|en production)"
+  ]
+ },
+ {
+  "id": "AG-50",
+  "title": "Logique métier et résistance à l'abus",
+  "refs": [
+   "OWASP ASVS (logique métier)",
+   "OWASP API Top 10"
+  ],
+  "requirement": "Les règles métier sensibles (paiement, quotas, étapes d'un parcours) sont contrôlées côté serveur et limitées contre l'automatisation et l'abus.",
+  "applies_if": "web|api|application|site|paiement|compte",
+  "patterns": [
+   [
+    "logique métier|anti-?automatisation|captcha|verrouillage de compte|limitation de débit|rate limit|quotas?|contrôles? côté serveur"
+   ]
+  ],
+  "question": "Quelles règles métier un attaquant pourrait-il contourner en rejouant ou en réordonnant les requêtes ?",
+  "alternatives": [
+   [
+    "Règles vérifiées côté serveur + limites par utilisateur",
+    "bloque l'abus, à tester par cas d'usage"
+   ],
+   [
+    "Contrôles dans l'interface seulement",
+    "simple, contournable par un script"
+   ]
+  ],
+  "red_flags": [
+   "contrôles? (?:uniquement |seulement )?(?:dans|côté) (?:le )?(?:navigateur|client)"
+  ]
+ },
+ {
+  "id": "AG-51",
+  "title": "Sécurité des API (authentification, schéma, versions)",
+  "refs": [
+   "OWASP ASVS (API)",
+   "OWASP API Top 10 2023"
+  ],
+  "requirement": "Chaque API exige une authentification, valide les requêtes selon un schéma, limite les débits et masque les champs inutiles.",
+  "applies_if": "api|rest|graphql|endpoint|webhook",
+  "patterns": [
+   [
+    "jwt|oauth|oidc|jeton d'accès|scopes?"
+   ],
+   [
+    "openapi|json schema|validation du schéma|limitation de débit|rate limit|versionn\\w+|filtrage des champs"
+   ]
+  ],
+  "question": "Comment chaque API authentifie-t-elle l'appelant, valide-t-elle les requêtes et limite-t-elle les abus ?",
+  "alternatives": [
+   [
+    "Jetons à portée limitée + schéma OpenAPI validé + quotas",
+    "contrôles uniformes, demande de maintenir le schéma"
+   ],
+   [
+    "Clé partagée sans validation de schéma",
+    "simple, un secret compromis ouvre tout"
+   ]
+  ]
+ }
+]

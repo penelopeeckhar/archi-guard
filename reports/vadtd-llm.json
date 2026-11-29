@@ -1,0 +1,330 @@
+[
+  {
+    "id": "AG-01",
+    "title": "Authentification forte (MFA)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-02",
+    "title": "Stockage sécurisé des mots de passe",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-03",
+    "title": "Gestion des sessions",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-04",
+    "title": "Contrôle d'accès et moindre privilège",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-05",
+    "title": "Séparation et protection des fonctions d'administration",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-06",
+    "title": "Validation des entrées et prévention des injections",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-07",
+    "title": "Sortie sûre (XSS) et politique CSP",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-08",
+    "title": "Protection CSRF",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-09",
+    "title": "Chiffrement des flux (TLS)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-10",
+    "title": "Chiffrement des données au repos",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-11",
+    "title": "Gestion des secrets",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-12",
+    "title": "Journalisation et audit",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-13",
+    "title": "Supervision, détection et indicateurs",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-14",
+    "title": "Limitation de débit et résistance au déni de service",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-15",
+    "title": "Configuration sécurisée et durcissement",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-16",
+    "title": "Gestion des composants vulnérables",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-17",
+    "title": "Intégrité de la chaîne de livraison",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-18",
+    "title": "Sauvegarde et restauration testée",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-19",
+    "title": "Plan de réponse aux incidents et de continuité",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-20",
+    "title": "Segmentation réseau et refus par défaut",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-21",
+    "title": "Appels sortants maîtrisés (SSRF)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-22",
+    "title": "Protection des données personnelles",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-23",
+    "title": "Analyse de risques et modélisation des menaces",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-24",
+    "title": "Traitement sûr des fichiers téléversés",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-25",
+    "title": "IA : injection de prompt",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-26",
+    "title": "IA : autonomie et accès aux outils",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-27",
+    "title": "IA : fuite d'informations et traitement des sorties",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-28",
+    "title": "IA : consommation non bornée",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-29",
+    "title": "Minimisation et durée de conservation",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-30",
+    "title": "Droits des personnes (accès, export, effacement)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-31",
+    "title": "Notification des violations de données",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-32",
+    "title": "Protection dès la conception et analyse d'impact (AIPD)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-33",
+    "title": "Sous-traitants et transferts hors UE",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-34",
+    "title": "Gestion des fournisseurs et services cloud",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-35",
+    "title": "Politique cryptographique et gestion des clés",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-36",
+    "title": "Continuité d'activité : impact, RTO et RPO",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-37",
+    "title": "Revue périodique des accès et départs",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-38",
+    "title": "Développement sécurisé et revue de code",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-39",
+    "title": "IA : empoisonnement des données et chaîne d'approvisionnement du modèle",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-40",
+    "title": "IA : abus de l'API d'inférence et extraction du modèle",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-41",
+    "title": "IA : tests adverses et red teaming",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Réponse du modèle inexploitable (appel au modèle impossible : HTTP Error 429: Too Many Requests).",
+    "confidence": "basse"
+  }
+]

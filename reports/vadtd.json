@@ -1,0 +1,394 @@
+[
+  {
+    "id": "AG-01",
+    "title": "Authentification forte (MFA)",
+    "status": "covered",
+    "evidence": "La MFA TOTP avec 10 codes de secours est obligatoire pour l'administrateur : le serveur refuse les outils admin sans MFA.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-02",
+    "title": "Stockage sécurisé des mots de passe",
+    "status": "covered",
+    "evidence": "Les mots de passe font 10 à 128 caractères et sont hachés avec scrypt (N=32768) et un sel.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-03",
+    "title": "Gestion des sessions",
+    "status": "covered",
+    "evidence": "Les sessions utilisent un jeton aléatoire de 256 bits dans un cookie HttpOnly et SameSite=Lax ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-04",
+    "title": "Contrôle d'accès et moindre privilège",
+    "status": "covered",
+    "evidence": "Le rôle admin est donné uniquement en ligne de commande sur le serveur, jamais depuis le site : une session admin volée ne peut pas créer d'autres admins.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-05",
+    "title": "Séparation et protection des fonctions d'administration",
+    "status": "covered",
+    "evidence": "La MFA TOTP avec 10 codes de secours est obligatoire pour l'administrateur : le serveur refuse les outils admin sans MFA.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-06",
+    "title": "Validation des entrées et prévention des injections",
+    "status": "covered",
+    "evidence": "Toutes les requêtes SQL sont préparées ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-07",
+    "title": "Sortie sûre (XSS) et politique CSP",
+    "status": "covered",
+    "evidence": "les entrées ont une longueur maximale et le contenu est du texte brut affiché avec textContent, avec une CSP sans script inline.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-08",
+    "title": "Protection CSRF",
+    "status": "covered",
+    "evidence": "Les sessions utilisent un jeton aléatoire de 256 bits dans un cookie HttpOnly et SameSite=Lax ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-09",
+    "title": "Chiffrement des flux (TLS)",
+    "status": "covered",
+    "evidence": "Le trafic passe en HTTPS avec HSTS en production.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-10",
+    "title": "Chiffrement des données au repos",
+    "status": "covered",
+    "evidence": "Les secrets MFA sont chiffrés en AES-256-GCM ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-11",
+    "title": "Gestion des secrets",
+    "status": "covered",
+    "evidence": "les secrets restent dans server/.env, hors de Git (gitignore).",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-12",
+    "title": "Journalisation et audit",
+    "status": "covered",
+    "evidence": "Le journal d'audit enregistre connexions, échecs, verrouillages, MFA et modération, conservé 180 jours.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-13",
+    "title": "Supervision, détection et indicateurs",
+    "status": "covered",
+    "evidence": "Un tableau de bord administrateur affiche 8 KPI et 11 KRI avec seuils (échecs de connexion, credential stuffing, pics de trafic) et des alertes e-mail sont envoyées.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-14",
+    "title": "Limitation de débit et résistance au déni de service",
+    "status": "covered",
+    "evidence": "Le compte est verrouillé 15 minutes après 5 échecs, avec 20 tentatives maximum par IP toutes les 15 minutes (limite de débit).",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-15",
+    "title": "Configuration sécurisée et durcissement",
+    "status": "covered",
+    "evidence": "Helmet applique les en-têtes de sécurité ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-16",
+    "title": "Gestion des composants vulnérables",
+    "status": "covered",
+    "evidence": "Les dépendances sont verrouillées (package-lock.json) et vérifiées avec npm audit tous les mois.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-17",
+    "title": "Intégrité de la chaîne de livraison",
+    "status": "covered",
+    "evidence": "Les dépendances sont verrouillées (package-lock.json) et vérifiées avec npm audit tous les mois.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-18",
+    "title": "Sauvegarde et restauration testée",
+    "status": "covered",
+    "evidence": "Les sauvegardes sont des instantanés chiffrés envoyés toutes les 2 minutes dans un dépôt privé ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-19",
+    "title": "Plan de réponse aux incidents et de continuité",
+    "status": "covered",
+    "evidence": "Un plan de réponse aux incidents, un BIA et un PCA/PRA sont documentés, avec objectifs RTO et RPO.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-20",
+    "title": "Segmentation réseau et refus par défaut",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-21",
+    "title": "Appels sortants maîtrisés (SSRF)",
+    "status": "covered",
+    "evidence": "Le serveur n'appelle que Google, Facebook et le fournisseur de LLM, à des adresses fixes ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-22",
+    "title": "Protection des données personnelles",
+    "status": "covered",
+    "evidence": "minimisation, export JSON et suppression du compte en cascade ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-23",
+    "title": "Analyse de risques et modélisation des menaces",
+    "status": "covered",
+    "evidence": "Un registre de 14 risques (probabilité x impact, risque résiduel) guide les choix de conception.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-24",
+    "title": "Traitement sûr des fichiers téléversés",
+    "status": "covered",
+    "evidence": "Les photos sont ré-encodées en WebP 256x256, avec un nom aléatoire et l'en-tête nosniff.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-25",
+    "title": "IA : injection de prompt",
+    "status": "covered",
+    "evidence": "le prompt système et le persona restent côté serveur et la clé d'API n'est jamais envoyée au navigateur.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-26",
+    "title": "IA : autonomie et accès aux outils",
+    "status": "covered",
+    "evidence": "Le modèle n'a accès à aucun outil : il ne fait que générer du texte.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-27",
+    "title": "IA : fuite d'informations et traitement des sorties",
+    "status": "covered",
+    "evidence": "les entrées ont une longueur maximale et le contenu est du texte brut affiché avec textContent, avec une CSP sans script inline.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-28",
+    "title": "IA : consommation non bornée",
+    "status": "covered",
+    "evidence": "Un quota quotidien par compte limite la consommation du modèle ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-29",
+    "title": "Minimisation et durée de conservation",
+    "status": "partial",
+    "evidence": "minimisation, export JSON et suppression du compte en cascade ;",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-30",
+    "title": "Droits des personnes (accès, export, effacement)",
+    "status": "covered",
+    "evidence": "minimisation, export JSON et suppression du compte en cascade ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-31",
+    "title": "Notification des violations de données",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-32",
+    "title": "Protection dès la conception et analyse d'impact (AIPD)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-33",
+    "title": "Sous-traitants et transferts hors UE",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-34",
+    "title": "Gestion des fournisseurs et services cloud",
+    "status": "partial",
+    "evidence": "Le serveur n'appelle que Google, Facebook et le fournisseur de LLM, à des adresses fixes ;",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-35",
+    "title": "Politique cryptographique et gestion des clés",
+    "status": "partial",
+    "evidence": "Les mots de passe font 10 à 128 caractères et sont hachés avec scrypt (N=32768) et un sel.",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-36",
+    "title": "Continuité d'activité : impact, RTO et RPO",
+    "status": "covered",
+    "evidence": "Un plan de réponse aux incidents, un BIA et un PCA/PRA sont documentés, avec objectifs RTO et RPO.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-37",
+    "title": "Revue périodique des accès et départs",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-38",
+    "title": "Développement sécurisé et revue de code",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-39",
+    "title": "IA : empoisonnement des données et chaîne d'approvisionnement du modèle",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-40",
+    "title": "IA : abus de l'API d'inférence et extraction du modèle",
+    "status": "covered",
+    "evidence": "Un quota quotidien par compte limite la consommation du modèle ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-41",
+    "title": "IA : tests adverses et red teaming",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-43",
+    "title": "Politique de sécurité, rôles et responsabilités",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-44",
+    "title": "Sensibilisation et formation à la sécurité",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-45",
+    "title": "Évaluation de l'efficacité des mesures de sécurité",
+    "status": "covered",
+    "evidence": "Un tableau de bord administrateur affiche 8 KPI et 11 KRI avec seuils (échecs de connexion, credential stuffing, pics de trafic) et des alertes e-mail sont envoyées.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-46",
+    "title": "Inventaire des actifs et classification des données",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-47",
+    "title": "Séparation des environnements et gestion des changements",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-49",
+    "title": "Gestion des erreurs et fuite d'information",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-50",
+    "title": "Logique métier et résistance à l'abus",
+    "status": "covered",
+    "evidence": "Un quota quotidien par compte limite la consommation du modèle ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-51",
+    "title": "Sécurité des API (authentification, schéma, versions)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  }
+]

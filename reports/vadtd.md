@@ -1,0 +1,286 @@
+# Revue d'architecture — vadtd
+
+*Généré le 2026-11-29 — mode **offline** — 49 contrôles applicables (2 non applicables) — recherche : BM25.*
+
+> Ce rapport prépare la revue : il pose des questions et signale des points insuffisamment justifiés. **Il ne remplace pas la décision de l'architecte.**
+
+## 1. Synthèse
+
+- Couverture documentée (point abordé dans le dossier) : **32/49 (65 %)** — cela ne prouve ni la qualité ni la justification du choix
+- Partiel : 3 — Lacunes déclarées : 0 — Non précisé : 14
+
+**À traiter en priorité :** AG-29 Minimisation et durée de conservation (partiel) ; AG-34 Gestion des fournisseurs et services cloud (partiel) ; AG-35 Politique cryptographique et gestion des clés (partiel) ; AG-20 Segmentation réseau et refus par défaut (non précisé) ; AG-31 Notification des violations de données (non précisé)
+
+## 2. Matrice de flux
+
+| Flux | Protocole | Chiffré | Authentifié | Constat |
+|---|---|---|---|---|
+| Navigateur → Cloudflare Pages | HTTPS | oui | non | **Moyen** : flux non authentifié |
+| Navigateur → Serveur API | HTTPS | oui | oui | RAS |
+| Serveur API → Base SQLite | fichier local | non | non | **Élevé** : flux non chiffré; **Moyen** : flux non authentifié |
+| Serveur API → Fournisseur LLM | HTTPS | oui | oui | RAS |
+| Serveur API → Dépôt de sauvegarde | HTTPS | oui | oui | RAS |
+
+## 3. Matrice de conformité
+
+| ID | Contrôle | Références | État | Preuve dans le dossier | Confiance |
+|---|---|---|---|---|---|
+| AG-01 | Authentification forte (MFA) | OWASP A07:2021, CIS Controls v8 §5, ISO 27001 A.8.5 / ISO 27002 §8.5, NIS2 art. 21(2)(j), OWASP ASVS (authentification) | ✅ Couvert | « La MFA TOTP avec 10 codes de secours est obligatoire pour l'administrateur : le serveur refuse les outils admin sans MFA. » | moyenne |
+| AG-02 | Stockage sécurisé des mots de passe | OWASP A02:2021, OWASP A07:2021, OWASP ASVS (authentification) | ✅ Couvert | « Les mots de passe font 10 à 128 caractères et sont hachés avec scrypt (N=32768) et un sel. » | moyenne |
+| AG-03 | Gestion des sessions | OWASP A07:2021, OWASP ASVS (gestion des sessions) | ✅ Couvert | « Les sessions utilisent un jeton aléatoire de 256 bits dans un cookie HttpOnly et SameSite=Lax ; » | moyenne |
+| AG-04 | Contrôle d'accès et moindre privilège | OWASP A01:2021, CIS Controls v8 §6, ISO 27001 A.5.15 / ISO 27002 §5.15, ISO 27001 A.8.3 / ISO 27002 §8.3, OWASP ASVS (contrôle d'accès) | ✅ Couvert | « Le rôle admin est donné uniquement en ligne de commande sur le serveur, jamais depuis le site : une session admin volée ne peut pas créer d'autres admins. » | moyenne |
+| AG-05 | Séparation et protection des fonctions d'administration | OWASP A01:2021, OWASP A04:2021 | ✅ Couvert | « La MFA TOTP avec 10 codes de secours est obligatoire pour l'administrateur : le serveur refuse les outils admin sans MFA. » | moyenne |
+| AG-06 | Validation des entrées et prévention des injections | OWASP A03:2021, CIS Controls v8 §16, OWASP ASVS (validation, assainissement) | ✅ Couvert | « Toutes les requêtes SQL sont préparées ; » | moyenne |
+| AG-07 | Sortie sûre (XSS) et politique CSP | OWASP A03:2021, OWASP A05:2021 | ✅ Couvert | « les entrées ont une longueur maximale et le contenu est du texte brut affiché avec textContent, avec une CSP sans script inline. » | moyenne |
+| AG-08 | Protection CSRF | OWASP A01:2021, OWASP A04:2021 | ✅ Couvert | « Les sessions utilisent un jeton aléatoire de 256 bits dans un cookie HttpOnly et SameSite=Lax ; » | moyenne |
+| AG-09 | Chiffrement des flux (TLS) | OWASP A02:2021, CIS Controls v8 §3, ISO 27001 A.8.24 / ISO 27002 §8.24, NIS2 art. 21(2)(j), OWASP ASVS (communications) | ✅ Couvert | « Le trafic passe en HTTPS avec HSTS en production. » | moyenne |
+| AG-10 | Chiffrement des données au repos | OWASP A02:2021, CIS Controls v8 §3, ISO 27001 A.8.24 / ISO 27002 §8.24, OWASP ASVS (protection des données) | ✅ Couvert | « Les secrets MFA sont chiffrés en AES-256-GCM ; » | moyenne |
+| AG-11 | Gestion des secrets | OWASP A05:2021, OWASP A02:2021 | ✅ Couvert | « les secrets restent dans server/.env, hors de Git (gitignore). » | moyenne |
+| AG-12 | Journalisation et audit | OWASP A09:2021, CIS Controls v8 §8, ISO 27001 A.8.15 / ISO 27002 §8.15, OWASP ASVS (erreurs et journalisation) | ✅ Couvert | « Le journal d'audit enregistre connexions, échecs, verrouillages, MFA et modération, conservé 180 jours. » | moyenne |
+| AG-13 | Supervision, détection et indicateurs | OWASP A09:2021, CIS Controls v8 §13, ISO 27001 A.8.16 / ISO 27002 §8.16 | ✅ Couvert | « Un tableau de bord administrateur affiche 8 KPI et 11 KRI avec seuils (échecs de connexion, credential stuffing, pics de trafic) et des alertes e-mail sont envoyées. » | moyenne |
+| AG-14 | Limitation de débit et résistance au déni de service | OWASP A04:2021, OWASP A05:2021, OWASP ASVS (logique métier) | ✅ Couvert | « Le compte est verrouillé 15 minutes après 5 échecs, avec 20 tentatives maximum par IP toutes les 15 minutes (limite de débit). » | moyenne |
+| AG-15 | Configuration sécurisée et durcissement | OWASP A05:2021, CIS Controls v8 §4, OWASP ASVS (configuration), ISO 27002 §8.9 | ✅ Couvert | « Helmet applique les en-têtes de sécurité ; » | moyenne |
+| AG-16 | Gestion des composants vulnérables | OWASP A06:2021, CIS Controls v8 §7, ISO 27001 A.8.8 / ISO 27002 §8.8 | ✅ Couvert | « Les dépendances sont verrouillées (package-lock.json) et vérifiées avec npm audit tous les mois. » | moyenne |
+| AG-17 | Intégrité de la chaîne de livraison | OWASP A08:2021 | ✅ Couvert | « Les dépendances sont verrouillées (package-lock.json) et vérifiées avec npm audit tous les mois. » | moyenne |
+| AG-18 | Sauvegarde et restauration testée | CIS Controls v8 §11, ISO 27001 A.8.13 / ISO 27002 §8.13 | ✅ Couvert | « Les sauvegardes sont des instantanés chiffrés envoyés toutes les 2 minutes dans un dépôt privé ; » | moyenne |
+| AG-19 | Plan de réponse aux incidents et de continuité | CIS Controls v8 §17, ISO/IEC 27001, ISO 27001 A.5.24–A.5.26, NIS2 art. 21(2)(b)(c) | ✅ Couvert | « Un plan de réponse aux incidents, un BIA et un PCA/PRA sont documentés, avec objectifs RTO et RPO. » | moyenne |
+| AG-20 | Segmentation réseau et refus par défaut | CIS Controls v8 §12, OWASP A05:2021 | ⚪ Non précisé | — | basse |
+| AG-21 | Appels sortants maîtrisés (SSRF) | OWASP A10:2021 | ✅ Couvert | « Le serveur n'appelle que Google, Facebook et le fournisseur de LLM, à des adresses fixes ; » | moyenne |
+| AG-22 | Protection des données personnelles | RGPD, Loi 09-08, CIS Controls v8 §3, RGPD art. 5 et 32 | ✅ Couvert | « minimisation, export JSON et suppression du compte en cascade ; » | moyenne |
+| AG-23 | Analyse de risques et modélisation des menaces | OWASP A04:2021, ISO/IEC 27001, MITRE ATT&CK, NIS2 art. 21(2)(a) | ✅ Couvert | « Un registre de 14 risques (probabilité x impact, risque résiduel) guide les choix de conception. » | moyenne |
+| AG-24 | Traitement sûr des fichiers téléversés | OWASP A04:2021, OWASP A08:2021, OWASP ASVS (fichiers et ressources) | ✅ Couvert | « Les photos sont ré-encodées en WebP 256x256, avec un nom aléatoire et l'en-tête nosniff. » | moyenne |
+| AG-25 | IA : injection de prompt | OWASP LLM01, MITRE ATLAS AML.T0051 | ✅ Couvert | « le prompt système et le persona restent côté serveur et la clé d'API n'est jamais envoyée au navigateur. » | moyenne |
+| AG-26 | IA : autonomie et accès aux outils | OWASP LLM06 | ✅ Couvert | « Le modèle n'a accès à aucun outil : il ne fait que générer du texte. » | moyenne |
+| AG-27 | IA : fuite d'informations et traitement des sorties | OWASP LLM02, OWASP LLM05 | ✅ Couvert | « les entrées ont une longueur maximale et le contenu est du texte brut affiché avec textContent, avec une CSP sans script inline. » | moyenne |
+| AG-28 | IA : consommation non bornée | OWASP LLM10 | ✅ Couvert | « Un quota quotidien par compte limite la consommation du modèle ; » | moyenne |
+| AG-29 | Minimisation et durée de conservation | RGPD art. 5(1)(c) et (e), Loi 09-08 | 🟡 Partiel | « minimisation, export JSON et suppression du compte en cascade ; » | basse |
+| AG-30 | Droits des personnes (accès, export, effacement) | RGPD art. 15 à 20, Loi 09-08 | ✅ Couvert | « minimisation, export JSON et suppression du compte en cascade ; » | moyenne |
+| AG-31 | Notification des violations de données | RGPD art. 33 et 34, Loi 09-08 | ⚪ Non précisé | — | basse |
+| AG-32 | Protection dès la conception et analyse d'impact (AIPD) | RGPD art. 25 et 35 | ⚪ Non précisé | — | basse |
+| AG-33 | Sous-traitants et transferts hors UE | RGPD art. 28 et 44 à 46, ISO 27001 A.5.23 / ISO 27002 §5.23 | ⚪ Non précisé | — | basse |
+| AG-34 | Gestion des fournisseurs et services cloud | ISO 27001 A.5.19 à A.5.23, NIS2 art. 21(2)(d) | 🟡 Partiel | « Le serveur n'appelle que Google, Facebook et le fournisseur de LLM, à des adresses fixes ; » | basse |
+| AG-35 | Politique cryptographique et gestion des clés | ISO 27001 A.8.24 / ISO 27002 §8.24, OWASP A02:2021, NIS2 art. 21(2)(h) | 🟡 Partiel | « Les mots de passe font 10 à 128 caractères et sont hachés avec scrypt (N=32768) et un sel. » | basse |
+| AG-36 | Continuité d'activité : impact, RTO et RPO | ISO 27001 A.5.30 / ISO 27002 §5.30, CIS Controls v8 §11 | ✅ Couvert | « Un plan de réponse aux incidents, un BIA et un PCA/PRA sont documentés, avec objectifs RTO et RPO. » | moyenne |
+| AG-37 | Revue périodique des accès et départs | ISO 27001 A.5.18 / ISO 27002 §5.18, CIS Controls v8 §5, NIS2 art. 21(2)(i) | ⚪ Non précisé | — | basse |
+| AG-38 | Développement sécurisé et revue de code | ISO 27001 A.8.28 et A.8.29, OWASP A04:2021, NIS2 art. 21(2)(e) | ⚪ Non précisé | — | basse |
+| AG-39 | IA : empoisonnement des données et chaîne d'approvisionnement du modèle | MITRE ATLAS AML.T0020, MITRE ATLAS AML.T0010 | ⚪ Non précisé | — | basse |
+| AG-40 | IA : abus de l'API d'inférence et extraction du modèle | MITRE ATLAS AML.T0024, MITRE ATLAS AML.T0040 | ✅ Couvert | « Un quota quotidien par compte limite la consommation du modèle ; » | moyenne |
+| AG-41 | IA : tests adverses et red teaming | MITRE ATLAS AML.T0043, MITRE ATLAS AML.T0051 | ⚪ Non précisé | — | basse |
+| AG-43 | Politique de sécurité, rôles et responsabilités | NIS2 art. 21(2)(a), ISO 27002 §5.1 et §5.2, ISO 27001 clause 5 | ⚪ Non précisé | — | basse |
+| AG-44 | Sensibilisation et formation à la sécurité | NIS2 art. 21(2)(g), ISO 27002 §6.3 | ⚪ Non précisé | — | basse |
+| AG-45 | Évaluation de l'efficacité des mesures de sécurité | NIS2 art. 21(2)(f), ISO 27002 §5.35 et §5.36 | ✅ Couvert | « Un tableau de bord administrateur affiche 8 KPI et 11 KRI avec seuils (échecs de connexion, credential stuffing, pics de trafic) et des alertes e-mail sont envoyées. » | moyenne |
+| AG-46 | Inventaire des actifs et classification des données | ISO 27002 §5.9 et §5.12, CIS Controls v8 §1 et §3, NIS2 art. 21(2)(i) | ⚪ Non précisé | — | basse |
+| AG-47 | Séparation des environnements et gestion des changements | ISO 27002 §8.31 et §8.32 | ⚪ Non précisé | — | basse |
+| AG-49 | Gestion des erreurs et fuite d'information | OWASP ASVS (erreurs et journalisation), OWASP A05:2021 | ⚪ Non précisé | — | basse |
+| AG-50 | Logique métier et résistance à l'abus | OWASP ASVS (logique métier), OWASP API Top 10 | ✅ Couvert | « Un quota quotidien par compte limite la consommation du modèle ; » | moyenne |
+| AG-51 | Sécurité des API (authentification, schéma, versions) | OWASP ASVS (API), OWASP API Top 10 2023 | ⚪ Non précisé | — | basse |
+
+## 4. Questions pour la revue et alternatives
+
+### AG-29 — Minimisation et durée de conservation (partiel)
+
+**Question :** Quelles données sont réellement nécessaires, et que devient chaque donnée après la durée prévue ?
+
+*Constat :* Une partie seulement des éléments attendus est mentionnée.
+
+- **Durée par catégorie de données + purge automatique** — conforme et mesurable, demande un job planifié et des tests
+- **Conservation tant que le compte existe** — simple, mais difficile à justifier pour les données inactives
+
+*Origine : base de références.*
+
+### AG-34 — Gestion des fournisseurs et services cloud (partiel)
+
+**Question :** Que se passe-t-il si un fournisseur est compromis ou s'arrête, et comment sa sécurité est-elle évaluée ?
+
+*Constat :* Une partie seulement des éléments attendus est mentionnée.
+
+- **Évaluation annuelle + plan de sortie** — réduit la dépendance, demande du suivi
+- **Confiance basée sur la réputation** — aucun coût, aucune preuve en cas d'incident
+
+*Origine : base de références.*
+
+### AG-35 — Politique cryptographique et gestion des clés (partiel)
+
+**Question :** Quels algorithmes et quelles clés, où sont-elles stockées, qui peut les lire, et comment les renouvelle-t-on après une fuite ?
+
+*Constat :* Une partie seulement des éléments attendus est mentionnée.
+
+- **KMS ou coffre de secrets avec rotation planifiée** — limite l'exposition, ajoute une dépendance
+- **Clé unique dans l'environnement** — simple, rotation et révocation difficiles
+
+*Origine : base de références.*
+
+### AG-20 — Segmentation réseau et refus par défaut (non précisé)
+
+**Question :** Comment les composants sont-ils isolés entre eux, et quels flux sont autorisés explicitement ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Politiques réseau default-deny (Cilium/NetworkPolicy)** — moindre privilège réseau, effort de cartographie des flux
+- **Segmentation par VLAN/zones** — simple à comprendre, moins fine par service
+
+*Origine : base de références.*
+
+### AG-31 — Notification des violations de données (non précisé)
+
+**Question :** Qui décide qu'une fuite est notifiable, qui prévient l'autorité, et avec quelles informations sous 72 h ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Procédure de crise avec modèle de notification prêt** — délai tenu, à tester par exercice
+- **Traitement au cas par cas** — souple, risque de dépasser le délai
+
+*Origine : base de références.*
+
+### AG-32 — Protection dès la conception et analyse d'impact (AIPD) (non précisé)
+
+**Question :** Quelle analyse de risque vie privée a été faite, et quelles données pourraient être pseudonymisées ou supprimées ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **AIPD légère + pseudonymisation des identifiants** — réduit l'impact d'une fuite, ajoute un travail de conception
+- **Traitement sans analyse formelle** — aucun coût initial, risque de non-conformité
+
+*Origine : base de références.*
+
+### AG-33 — Sous-traitants et transferts hors UE (non précisé)
+
+**Question :** Quelles données quittent le système vers quels prestataires, dans quel pays, et sous quel contrat ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Prestataires hébergés dans l'UE avec contrat de sous-traitance** — simplifie la conformité, choix de fournisseurs réduit
+- **Fournisseur hors UE avec clauses contractuelles types** — accès à plus d'offres, analyse de transfert à documenter
+
+*Origine : base de références.*
+
+### AG-37 — Revue périodique des accès et départs (non précisé)
+
+**Question :** Qui vérifie régulièrement qui a accès à quoi, et que devient un compte administrateur quand une personne part ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Revue trimestrielle + désactivation automatique des comptes inactifs** — limite les comptes oubliés, demande un outil ou un script
+- **Suppression au cas par cas** — peu de travail, oublis fréquents
+
+*Origine : base de références.*
+
+### AG-38 — Développement sécurisé et revue de code (non précisé)
+
+**Question :** Quels contrôles automatiques et humains passent avant la mise en production ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **SAST + analyse de dépendances en CI, revue obligatoire** — détecte tôt, demande de traiter les faux positifs
+- **Tests manuels avant livraison** — souple, peu reproductible
+
+*Origine : base de références.*
+
+### AG-39 — IA : empoisonnement des données et chaîne d'approvisionnement du modèle (non précisé)
+
+**Question :** D'où viennent les modèles et les documents que le système utilise, et qui peut les modifier ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Sources approuvées + hash vérifié des modèles et corpus** — réduit le risque d'injection de contenu, demande un processus d'ajout
+- **Ajout libre de documents ou de modèles** — pratique, expose à l'empoisonnement
+
+*Origine : base de références.*
+
+### AG-41 — IA : tests adverses et red teaming (non précisé)
+
+**Question :** Quelles attaques ont été essayées contre le modèle, et que se passe-t-il quand on change de modèle ou de prompt ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Jeu de tests adverses rejoué en CI** — détecte les régressions, à enrichir régulièrement
+- **Tests manuels ponctuels** — rapide, non reproductible
+
+*Origine : base de références.*
+
+### AG-43 — Politique de sécurité, rôles et responsabilités (non précisé)
+
+**Question :** Qui est responsable de la sécurité de ce système, et quelle politique approuvée s'applique ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Politique courte approuvée + rôles nommés** — simple à maintenir, doit être connue et appliquée
+- **Règles implicites dans l'équipe** — aucun document, aucune preuve en audit
+
+*Origine : base de références.*
+
+### AG-44 — Sensibilisation et formation à la sécurité (non précisé)
+
+**Question :** Comment les utilisateurs et administrateurs apprennent-ils à reconnaître et signaler une attaque ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Sensibilisation annuelle + campagne de phishing simulé** — mesurable, demande un suivi des résultats
+- **Charte lue à l'arrivée** — peu coûteux, peu efficace dans le temps
+
+*Origine : base de références.*
+
+### AG-46 — Inventaire des actifs et classification des données (non précisé)
+
+**Question :** Quels sont les actifs et les données du système, qui en est responsable, et quel est leur niveau de sensibilité ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Inventaire maintenu + 3 niveaux de classification** — base des mesures proportionnées, effort de mise à jour
+- **Connaissance informelle de l'équipe** — aucun coût, angles morts après un départ
+
+*Origine : base de références.*
+
+### AG-47 — Séparation des environnements et gestion des changements (non précisé)
+
+**Question :** Où sont testés les changements, avec quelles données, et qui les valide avant la production ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Environnement de préproduction + données fictives + validation** — réduit les incidents, demande une infrastructure de plus
+- **Tests directement en production** — rapide, risque pour les données et la disponibilité
+
+*Origine : base de références.*
+
+### AG-49 — Gestion des erreurs et fuite d'information (non précisé)
+
+**Question :** Que voit un utilisateur quand une erreur se produit, et où sont les détails techniques ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Message générique + identifiant de corrélation + détails dans les journaux** — aucune fuite, demande un middleware d'erreurs
+- **Erreurs détaillées affichées** — pratique en développement, révèle la structure interne
+
+*Origine : base de références.*
+
+### AG-51 — Sécurité des API (authentification, schéma, versions) (non précisé)
+
+**Question :** Comment chaque API authentifie-t-elle l'appelant, valide-t-elle les requêtes et limite-t-elle les abus ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Jetons à portée limitée + schéma OpenAPI validé + quotas** — contrôles uniformes, demande de maintenir le schéma
+- **Clé partagée sans validation de schéma** — simple, un secret compromis ouvre tout
+
+*Origine : base de références.*
+
+## 5. Décisions humaines
+
+| Point | Décision (retenue / écartée / risque accepté) | Responsable | Date | Justification |
+|---|---|---|---|---|
+| AG-29 | | | | |
+| AG-34 | | | | |
+| AG-35 | | | | |
+| AG-20 | | | | |
+| AG-31 | | | | |
+| AG-32 | | | | |
+| AG-33 | | | | |
+| AG-37 | | | | |
+
+## 6. Limites de confiance
+
+- **Le rapport ne juge que le texte fourni** : un contrôle « Non précisé » n'est pas forcément absent, il n'est pas documenté.
+- Mode **offline** : détection par motifs et mots-clés, sensible à la formulation (faux négatifs possibles, négations simples seulement).
+- Mode **llm** : chaque citation est vérifiée dans le dossier ; une citation introuvable rétrograde la conclusion en « Non précisé ».
+- La base de références (OWASP Top 10 2021, OWASP LLM, CIS Controls v8, ISO/IEC 27001:2022 Annexe A, RGPD, MITRE ATLAS) est un échantillon ciblé, pas un référentiel exhaustif.
+- Les alternatives proposées sont des pistes argumentées à discuter, pas des recommandations.
