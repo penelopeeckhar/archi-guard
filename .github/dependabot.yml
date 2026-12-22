@@ -6,6 +6,9 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: monthly }
+    ignore:  # les changements de version de Python se font à la main (la CI teste 3.11 et 3.12)
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: pip
     directory: /
     schedule: { interval: monthly }

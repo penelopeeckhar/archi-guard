@@ -4,7 +4,8 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home --uid 10001 archiguard
 WORKDIR /app
 COPY requirements-api.txt .
-RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir -r requirements-api.txt
+RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir -r requirements-api.txt \
+    && pip uninstall -y pip  # inutile à l'exécution (et embarque une copie vulnérable de setuptools)
 COPY archiguard ./archiguard
 USER 10001
 EXPOSE 8000
