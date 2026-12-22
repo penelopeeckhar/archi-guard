@@ -1,10 +1,48 @@
 # archi-guard
 
+[![ci](https://github.com/penelopeeckhar/archi-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/penelopeeckhar/archi-guard/actions/workflows/ci.yml)
+[![architecture-review](https://github.com/penelopeeckhar/archi-guard/actions/workflows/architecture-review.yml/badge.svg)](https://github.com/penelopeeckhar/archi-guard/actions/workflows/architecture-review.yml)
+![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
+
 **Agent IA de revue d'architecture sécurité.** Il lit la description d'une architecture (texte libre, tableau de flux ou modèle C4/Structurizr), la confronte à **60 contrôles** issus de 12 référentiels (dont la gouvernance de l'IA : EU AI Act, NIST AI RMF, ISO/IEC 42001), puis produit un rapport de revue : ce qui est couvert, ce qui manque, les questions à poser à l'équipe et des alternatives avec leurs compromis. **L'architecte garde la décision.**
 
 > Python pur, **aucune dépendance** pour le moteur (ReportLab pour le PDF et FastAPI pour l'API, en option) · pipeline multi-agents avec vérificateur et trace d'exécution · recherche hybride BM25 + embeddings (RAG) · mode LLM avec vérification anti-hallucination · **API REST authentifiée** · **SARIF** pour GitHub Code Scanning · webhook signé · journal d'audit chaîné · protection contre l'injection de prompt · image Docker non-root · 57 tests
 
-Vidéo de démonstration : *(lien à ajouter)*
+---
+
+**Sommaire :** [Aperçu](#aperçu) · [Démarrage rapide](#démarrage-rapide) · [Architecture](#architecture) · [Fiabilité](#fiabilité--le-llm-na-jamais-le-dernier-mot) · [Sécurité](#sécurité-de-loutil-lui-même) · [API REST](#api-rest) · [Intégration](#intégration-dans-un-flux-existant) · [Contrôles](#base-de-connaissances--60-contrôles) · [Utilisation](#installation-et-utilisation)
+
+---
+
+## Aperçu
+
+### En ligne de commande
+
+![Synthèse d'une revue dans le terminal](docs/images/cli-synthese.png)
+
+### Rapport HTML : synthèse et matrice de flux
+
+![Synthèse et matrice de flux](docs/images/rapport-synthese.png)
+
+### Matrice de conformité : chaque verdict cite sa preuve
+
+![Matrice de conformité](docs/images/rapport-conformite.png)
+
+### Questions de revue et alternatives
+
+![Questions et alternatives](docs/images/rapport-questions.png)
+
+*Captures réalisées sur `examples/boutique-faible.md`, un dossier volontairement fragile. Les vues « terminal » sont des rendus de la sortie réelle des commandes.*
+
+## Démarrage rapide
+
+```bash
+git clone https://github.com/penelopeeckhar/archi-guard
+cd archi-guard
+python -m archiguard review examples/boutique-faible.md --out rapport.md
+```
+
+Aucune installation n'est nécessaire pour le mode hors ligne.
 
 ---
 
@@ -26,32 +64,36 @@ Verdicts : **Couvert** · **Partiel** · **Lacune déclarée** (le dossier dit l
 
 ## Architecture
 
+### Vue d'ensemble
+
+```mermaid
+flowchart LR
+    U([Architecte]) --> CLI[CLI]
+    APP([Outil tiers]) -->|X-API-Key| API[API REST FastAPI]
+    PR([Pull request]) --> GHA[GitHub Actions]
+    CLI --> CORE[[Pipeline multi-agents]]
+    API --> CORE
+    GHA --> CORE
+    KB[(60 contrôles JSON)] --> CORE
+    CORE -.->|mode llm uniquement| LLM([Modèle compatible OpenAI])
+    CORE --> REP[Rapports MD · HTML · PDF · JSON]
+    CORE --> SARIF[SARIF → Code Scanning]
+    CORE --> HOOK[Webhook signé]
+    CORE --> LOG[(Journal d'audit chaîné)]
 ```
-description (.md / .dsl C4)
-        │
-        ▼
-┌─────────────┐   phrases + matrice de flux
-│  Extractor  │───────────────┐
-└─────────────┘               ▼
-                      ┌───────────────┐   BM25 (+ embeddings)
-                      │   Retrieval   │◄── base de 60 contrôles (JSON)
-                      └───────┬───────┘
-                              ▼
-                      ┌───────────────┐   verdict + preuve citée
-                      │     Judge     │   (règles hors ligne ou LLM)
-                      └───────┬───────┘
-                              ▼
-                      ┌───────────────┐   recoupe preuve, texte et règles
-                      │   Verifier    │   (corrige ou rétrograde)
-                      └───────┬───────┘
-                              ▼
-                      ┌───────────────┐   question + alternatives
-                      │  Challenger   │   avec compromis
-                      └───────┬───────┘
-                              ▼
-                      ┌───────────────┐
-                      │   Reporter    │──► Markdown · HTML · PDF · JSON
-                      └───────────────┘
+
+### Pipeline des agents
+
+```mermaid
+flowchart TD
+    D[/Dossier .md ou modèle C4 .dsl/] --> X[Extractor<br/>phrases + matrice de flux]
+    X --> R[Retrieval<br/>BM25 + embeddings, fusion RRF]
+    K[(60 contrôles)] --> R
+    R --> J[Judge<br/>règles hors ligne ou LLM]
+    J --> V[Verifier<br/>preuve recoupée mot pour mot]
+    V --> C[Challenger<br/>questions + alternatives]
+    C --> P[Reporter]
+    P --> H{{Décision humaine}}
 ```
 
 - **Extractor** : découpe le texte en phrases, lit le tableau de flux, convertit un modèle C4 en éléments et en flux.
@@ -84,16 +126,64 @@ Le dossier analysé est une **entrée non fiable** : il peut contenir une consig
 
 Limite : la détection d'injection repose sur des motifs ; elle réduit le risque mais ne l'élimine pas, d'où la décision humaine finale.
 
+### Frontière de confiance (mode LLM)
+
+```mermaid
+flowchart LR
+    subgraph NF[Entrée non fiable]
+        D[/Dossier analysé/]
+    end
+    subgraph AG[archi-guard]
+        S[Détection d'injection<br/>et neutralisation] --> M[Masquage des données sensibles]
+        M --> W[Encadrement<br/>dossier_non_fiable]
+        V[Verifier : JSON strict<br/>+ citation vérifiée]
+    end
+    D --> S
+    W --> L([LLM externe])
+    L --> V
+    V --> R[Rapport + alerte] --> H{{Architecte}}
+```
+
+Exemple : une consigne cachée dans le dossier est détectée et signalée.
+
+![Détection d'une injection de prompt](docs/images/injection.png)
+
 ## Gouvernance de l'IA
 
 Neuf contrôles (AG-52 à AG-60), applicables seulement si le dossier mentionne un LLM, un agent ou du RAG : inventaire et classification des risques, supervision humaine, qualité et provenance des données, journalisation et traçabilité, transparence envers les utilisateurs, analyse de risques et d'impact, évaluation continue, fournisseurs de modèles et données transmises, limites de l'agent et réponse aux incidents d'IA. Références : EU AI Act (art. 9, 10, 12, 14, 15, 25, 50, 73), NIST AI RMF (GOVERN, MAP, MEASURE, MANAGE), ISO/IEC 42001, RGPD. Exemple : `examples/assistant-ia.md` → `reports/assistant-ia.*`.
 
 ## API REST
 
+Linux / macOS :
+
 ```bash
 pip install -r requirements-api.txt
-set ARCHIGUARD_API_KEYS=une-cle-longue
+export ARCHIGUARD_API_KEYS=une-cle-longue
 python -m uvicorn archiguard.api:app_from_env --factory --port 8000
+```
+
+Windows PowerShell :
+
+```powershell
+pip install -r requirements-api.txt
+$env:ARCHIGUARD_API_KEYS = "une-cle-longue"
+python -m uvicorn archiguard.api:app_from_env --factory --port 8000
+```
+
+![Documentation OpenAPI](docs/images/api-docs.png)
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as API
+    participant P as Pipeline
+    C->>A: POST /reviews (X-API-Key)
+    A->>A: clé, débit, taille
+    A->>P: review(texte)
+    P-->>A: verdicts, trace, audit
+    A-->>C: 201 id + synthèse
+    C->>A: GET /reviews/{id}/report?format=sarif
+    A-->>C: rapport SARIF
 ```
 
 | Route | Rôle |
@@ -107,6 +197,19 @@ python -m uvicorn archiguard.api:app_from_env --factory --port 8000
 Documentation OpenAPI automatique sur `/docs` et `/openapi.json`. En-tête `X-API-Key` obligatoire (hors `/health`). Docker : `docker build -t archi-guard .` puis `docker run -p 8000:8000 -e ARCHIGUARD_API_KEYS=... archi-guard` (utilisateur non-root, healthcheck).
 
 ## Intégration dans un flux existant
+
+```mermaid
+flowchart LR
+    G([push / pull request]) --> T[Tests<br/>Python 3.11 et 3.12]
+    G --> SEC
+    subgraph SEC[Job security]
+        direction LR
+        A[Gitleaks] --> B[Semgrep] --> C[Build Docker] --> D[Test du conteneur] --> E[Trivy]
+    end
+    G -->|docs/architecture| REV[Revue archi-guard] --> S[SARIF → onglet Security]
+```
+
+![CI verte sur GitHub Actions](docs/images/ci-verte.png)
 
 - **Pull request** : `.github/workflows/architecture-review.yml` relit les documents de `docs/architecture/` modifiés, publie le résultat dans l'onglet Sécurité (SARIF) et dans le résumé du job.
 - **CI du projet** : `.github/workflows/ci.yml` lance les tests (Python 3.11 et 3.12), Gitleaks (secrets), Semgrep (SAST), puis construit l'image Docker et la scanne avec Trivy.
@@ -143,13 +246,13 @@ Python 3 suffit.
 git clone https://github.com/penelopeeckhar/archi-guard
 cd archi-guard
 
-python3 -m archiguard review examples/boutique-faible.md --out rapport.md
+python -m archiguard review examples/boutique-faible.md --out rapport.md
 ```
 
 ### Formats de sortie
 
 ```bash
-python3 -m archiguard review examples/vadtd.md \
+python -m archiguard review examples/vadtd.md \
     --out rapport.md --html rapport.html --pdf rapport.pdf --json rapport.json
 # le PDF demande : pip install reportlab
 ```
@@ -157,8 +260,8 @@ python3 -m archiguard review examples/vadtd.md \
 ### Description en C4 / Structurizr DSL
 
 ```bash
-python3 -m archiguard review examples/vadtd.dsl --out rapport-c4.md      # revue directe
-python3 -m archiguard convert examples/vadtd.dsl --out vadtd-c4.md       # DSL -> description Markdown
+python -m archiguard review examples/vadtd.dsl --out rapport-c4.md      # revue directe
+python -m archiguard convert examples/vadtd.dsl --out vadtd-c4.md       # DSL -> description Markdown
 ```
 
 Éléments reconnus : `person`, `softwareSystem`, `container`, `component`, `deploymentNode`. Relations : `a -> b "description" "technologie"`. Le chiffrement d'un flux est déduit de la technologie (HTTPS, TLS, SSH → oui ; HTTP, FTP → non) ou donné par des propriétés :
@@ -183,7 +286,7 @@ Tout modèle compatible avec l'API OpenAI : OpenRouter, Gemini (endpoint compati
 export ARCHIGUARD_API_KEY=...                              # inutile pour localhost / Ollama
 export ARCHIGUARD_MODEL=<nom-du-modèle>
 export ARCHIGUARD_BASE_URL=https://openrouter.ai/api/v1    # valeur par défaut
-python3 -m archiguard review mon-archi.md --mode llm --out rapport.md
+python -m archiguard review mon-archi.md --mode llm --out rapport.md
 ```
 
 PowerShell : `$env:ARCHIGUARD_API_KEY = "..."` et `$env:ARCHIGUARD_MODEL = "..."`.
@@ -193,7 +296,7 @@ PowerShell : `$env:ARCHIGUARD_API_KEY = "..."` et `$env:ARCHIGUARD_MODEL = "..."
 ```bash
 export ARCHIGUARD_EMBED_MODEL=<modèle-d-embeddings>
 export ARCHIGUARD_EMBED_BASE_URL=http://localhost:11434/v1   # ex. Ollama ; défaut : même URL que le chat
-python3 -m archiguard review mon-archi.md --embeddings --out rapport.md
+python -m archiguard review mon-archi.md --embeddings --out rapport.md
 ```
 
 Clés possibles : `ARCHIGUARD_EMBED_API_KEY` (sinon `ARCHIGUARD_API_KEY`).
@@ -210,6 +313,15 @@ Du Markdown libre. Des phrases simples suffisent ; un tableau de flux améliore 
 |---|---|---|---|---|---|
 | Navigateur | Serveur API | HTTPS | oui | oui | comptes, messages |
 ```
+
+## Tests
+
+```bash
+pip install -r requirements-api.txt httpx pytest reportlab
+python -m pytest -q
+```
+
+![57 tests réussis](docs/images/tests.png)
 
 ## Exemples fournis
 
@@ -246,7 +358,7 @@ reports/             # rapports générés
 ```
 
 ```bash
-python3 -m unittest discover -s tests   # ou : python -m pytest -q
+python -m unittest discover -s tests   # ou : python -m pytest -q
 ```
 
 ## Choix de conception
