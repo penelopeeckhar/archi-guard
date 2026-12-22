@@ -20,6 +20,10 @@ def main(argv=None):
     r.add_argument("--json", help="export JSON des constats")
     r.add_argument("--pdf", help="export PDF du rapport (pip install reportlab)")
     r.add_argument("--html", help="export HTML autonome du rapport")
+    r.add_argument("--sarif", help="export SARIF 2.1.0 (GitHub Code Scanning)")
+    r.add_argument("--webhook", help="URL HTTPS notifiée avec un résumé signé (secret : ARCHIGUARD_WEBHOOK_SECRET)")
+    r.add_argument("--audit", help="journal d'audit chaîné (JSONL)")
+    r.add_argument("--fail-on-gap", action="store_true", help="code de sortie 1 s'il existe une lacune déclarée (pour la CI)")
     r.add_argument("--embeddings", action="store_true", help="recherche hybride BM25 + embeddings (ARCHIGUARD_EMBED_MODEL)")
     c = sub.add_parser("convert", help="convertir un modèle C4 (Structurizr DSL) en description Markdown")
     c.add_argument("file")
@@ -60,7 +64,8 @@ def main(argv=None):
         except LLMError as e:
             print(f"Erreur : {e}", file=sys.stderr)
             return 2
-    result = review(text, llm, embedder=embedder)
+    from .security import AuditLog
+    result = review(text, llm, embedder=embedder, audit=AuditLog(a.audit))
     md = render(result, title=f"Revue d'architecture — {Path(a.file).stem}")
     if a.out:
         Path(a.out).write_text(md, encoding="utf-8")
@@ -79,11 +84,25 @@ def main(argv=None):
         except RuntimeError as e:
             print(f"Erreur : {e}", file=sys.stderr)
             return 2
+    if a.sarif:
+        from .sarif import dumps
+        Path(a.sarif).write_text(dumps(result, Path(a.file).as_posix(), text), encoding="utf-8")
+        print(f"SARIF écrit : {a.sarif}")
+    if a.webhook:
+        from .webhook import WebhookError, send, summary
+        try:
+            send(a.webhook, summary(result, Path(a.file).name))
+            print("Webhook notifié")
+        except (WebhookError, OSError) as e:
+            print(f"Erreur webhook : {e}", file=sys.stderr)
+            return 2
     if a.json:
         Path(a.json).write_text(json.dumps([
             {"id": f.control.id, "title": f.control.title, "status": f.status, "evidence": f.evidence,
              "rationale": f.rationale, "confidence": f.confidence} for f in result["findings"]],
             ensure_ascii=False, indent=2), encoding="utf-8")
+    if a.fail_on_gap and any(f.status == "gap" for f in result["findings"]):
+        return 1
     return 0
 
 

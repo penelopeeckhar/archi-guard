@@ -390,5 +390,77 @@
     "evidence": "",
     "rationale": "Le texte ne mentionne pas ce point.",
     "confidence": "basse"
+  },
+  {
+    "id": "AG-52",
+    "title": "Gouvernance IA : inventaire et classification des risques",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-53",
+    "title": "Gouvernance IA : supervision humaine",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-54",
+    "title": "Gouvernance IA : qualité et provenance des données",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-55",
+    "title": "Gouvernance IA : journalisation et traçabilité des décisions",
+    "status": "partial",
+    "evidence": "Le journal d'audit enregistre connexions, échecs, verrouillages, MFA et modération, conservé 180 jours.",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-56",
+    "title": "Gouvernance IA : transparence envers les utilisateurs",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-57",
+    "title": "Gouvernance IA : analyse de risques et d'impact avant mise en service",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-58",
+    "title": "Gouvernance IA : évaluation continue (précision, biais, robustesse)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-59",
+    "title": "Gouvernance IA : fournisseurs de modèles et données transmises",
+    "status": "partial",
+    "evidence": "minimisation, export JSON et suppression du compte en cascade ;",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-60",
+    "title": "Gouvernance IA : limites de l'agent et réponse aux incidents d'IA",
+    "status": "partial",
+    "evidence": "un client ne peut modifier que son propre contenu (moindre privilège, RBAC).",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
   }
 ]

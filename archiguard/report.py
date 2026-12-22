@@ -27,6 +27,13 @@ def render(result, title="Revue d'architecture"):
     if prio:
         out += ["**À traiter en priorité :** " + " ; ".join(f"{x.control.id} {x.control.title} ({LABEL[x.status].lower()})" for x in prio), ""]
 
+    sec = result.get("security", {})
+    if sec.get("injections"):
+        out += ["> ⚠️ **Tentative d'injection de prompt détectée dans le dossier** : " + " ; ".join(f"ligne {n} ({m})" for n, m, _ in sec["injections"][:5])
+                + ". En mode llm ces lignes sont neutralisées avant l'envoi au modèle ; à faire examiner.", ""]
+    if sec.get("masked"):
+        out += ["*Données sensibles masquées avant envoi au modèle : " + ", ".join(f"{k} ×{v}" for k, v in sec["masked"].items()) + ".*", ""]
+
     if result["flows"]:
         out += ["## 2. Matrice de flux", "", "| Flux | Protocole | Chiffré | Authentifié | Constat |", "|---|---|---|---|---|"]
         for fl, name, notes in result["flows"]:
@@ -62,6 +69,11 @@ def render(result, title="Revue d'architecture"):
             "- **Le rapport ne juge que le texte fourni** : un contrôle « Non précisé » n'est pas forcément absent, il n'est pas documenté.",
             "- Mode **offline** : détection par motifs et mots-clés, sensible à la formulation (faux négatifs possibles, négations simples seulement).",
             "- Mode **llm** : chaque citation est vérifiée dans le dossier ; une citation introuvable rétrograde la conclusion en « Non précisé ».",
-            "- La base de références (OWASP Top 10 2021, OWASP LLM, CIS Controls v8, ISO/IEC 27001:2022 Annexe A, RGPD, MITRE ATLAS) est un échantillon ciblé, pas un référentiel exhaustif.",
+            "- La base de références (OWASP Top 10 2021, OWASP LLM, CIS Controls v8, ISO/IEC 27001:2022 Annexe A, RGPD, MITRE ATLAS, EU AI Act, NIST AI RMF, ISO/IEC 42001) est un échantillon ciblé, pas un référentiel exhaustif.",
             "- Les alternatives proposées sont des pistes argumentées à discuter, pas des recommandations."]
+    if result.get("trace"):
+        out += ["", "## 7. Trace d'exécution des agents", "", "| Agent | Durée (ms) | Détail |", "|---|---|---|"]
+        for t in result["trace"]:
+            d = ", ".join(f"{k} = {v}" for k, v in t.items() if k not in ("agent", "ms"))
+            out.append(f"| {t['agent']} | {t['ms']} | {_cell(d)} |")
     return "\n".join(out) + "\n"

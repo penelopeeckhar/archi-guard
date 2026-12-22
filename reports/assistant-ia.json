@@ -1,0 +1,402 @@
+[
+  {
+    "id": "AG-01",
+    "title": "Authentification forte (MFA)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-04",
+    "title": "Contrôle d'accès et moindre privilège",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-06",
+    "title": "Validation des entrées et prévention des injections",
+    "status": "partial",
+    "evidence": "Chaque réponse sensible est soumise à une validation humaine par un conseiller avant envoi ;",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-07",
+    "title": "Sortie sûre (XSS) et politique CSP",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-08",
+    "title": "Protection CSRF",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-09",
+    "title": "Chiffrement des flux (TLS)",
+    "status": "covered",
+    "evidence": "Flux Navigateur vers API : HTTPS, chiffré : oui, authentifié : oui. questions client",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-10",
+    "title": "Chiffrement des données au repos",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-11",
+    "title": "Gestion des secrets",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-12",
+    "title": "Journalisation et audit",
+    "status": "partial",
+    "evidence": "Un journal d'audit chaîné enregistre la version du modèle, la version du prompt, les sources utilisées et la sortie.",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-13",
+    "title": "Supervision, détection et indicateurs",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-14",
+    "title": "Limitation de débit et résistance au déni de service",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-15",
+    "title": "Configuration sécurisée et durcissement",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-16",
+    "title": "Gestion des composants vulnérables",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-18",
+    "title": "Sauvegarde et restauration testée",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-19",
+    "title": "Plan de réponse aux incidents et de continuité",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-22",
+    "title": "Protection des données personnelles",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-23",
+    "title": "Analyse de risques et modélisation des menaces",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-25",
+    "title": "IA : injection de prompt",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-26",
+    "title": "IA : autonomie et accès aux outils",
+    "status": "covered",
+    "evidence": "Chaque réponse sensible est soumise à une validation humaine par un conseiller avant envoi ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-27",
+    "title": "IA : fuite d'informations et traitement des sorties",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-28",
+    "title": "IA : consommation non bornée",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-29",
+    "title": "Minimisation et durée de conservation",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-30",
+    "title": "Droits des personnes (accès, export, effacement)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-31",
+    "title": "Notification des violations de données",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-32",
+    "title": "Protection dès la conception et analyse d'impact (AIPD)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-33",
+    "title": "Sous-traitants et transferts hors UE",
+    "status": "covered",
+    "evidence": "un contrat de sous-traitance (DPA) prévoit un hébergement dans l'UE.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-34",
+    "title": "Gestion des fournisseurs et services cloud",
+    "status": "covered",
+    "evidence": "L'assistant est un agent IA basé sur un LLM hébergé chez un fournisseur externe et sur un corpus RAG de la base de connaissances.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-35",
+    "title": "Politique cryptographique et gestion des clés",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-36",
+    "title": "Continuité d'activité : impact, RTO et RPO",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-37",
+    "title": "Revue périodique des accès et départs",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-38",
+    "title": "Développement sécurisé et revue de code",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-39",
+    "title": "IA : empoisonnement des données et chaîne d'approvisionnement du modèle",
+    "status": "covered",
+    "evidence": "Le corpus RAG est documenté : provenance de chaque document, licence et contrôle qualité mensuel.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-40",
+    "title": "IA : abus de l'API d'inférence et extraction du modèle",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-41",
+    "title": "IA : tests adverses et red teaming",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-43",
+    "title": "Politique de sécurité, rôles et responsabilités",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-44",
+    "title": "Sensibilisation et formation à la sécurité",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-45",
+    "title": "Évaluation de l'efficacité des mesures de sécurité",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-46",
+    "title": "Inventaire des actifs et classification des données",
+    "status": "covered",
+    "evidence": "Le registre des systèmes d'IA recense l'assistant avec son niveau de risque : risque limité (classification interne).",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-49",
+    "title": "Gestion des erreurs et fuite d'information",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-50",
+    "title": "Logique métier et résistance à l'abus",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-51",
+    "title": "Sécurité des API (authentification, schéma, versions)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-52",
+    "title": "Gouvernance IA : inventaire et classification des risques",
+    "status": "covered",
+    "evidence": "Le registre des systèmes d'IA recense l'assistant avec son niveau de risque : risque limité (classification interne).",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-53",
+    "title": "Gouvernance IA : supervision humaine",
+    "status": "covered",
+    "evidence": "Chaque réponse sensible est soumise à une validation humaine par un conseiller avant envoi ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-54",
+    "title": "Gouvernance IA : qualité et provenance des données",
+    "status": "covered",
+    "evidence": "Le corpus RAG est documenté : provenance de chaque document, licence et contrôle qualité mensuel.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-55",
+    "title": "Gouvernance IA : journalisation et traçabilité des décisions",
+    "status": "covered",
+    "evidence": "Un journal d'audit chaîné enregistre la version du modèle, la version du prompt, les sources utilisées et la sortie.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-56",
+    "title": "Gouvernance IA : transparence envers les utilisateurs",
+    "status": "covered",
+    "evidence": "L'interface affiche la mention « Vous parlez avec une IA » et propose de demander un avis humain.",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-57",
+    "title": "Gouvernance IA : analyse de risques et d'impact avant mise en service",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-58",
+    "title": "Gouvernance IA : évaluation continue (précision, biais, robustesse)",
+    "status": "unspecified",
+    "evidence": "",
+    "rationale": "Le texte ne mentionne pas ce point.",
+    "confidence": "basse"
+  },
+  {
+    "id": "AG-59",
+    "title": "Gouvernance IA : fournisseurs de modèles et données transmises",
+    "status": "covered",
+    "evidence": "Les e-mails et numéros de téléphone sont masqués avant l'envoi au fournisseur ;",
+    "rationale": "Tous les éléments attendus sont mentionnés.",
+    "confidence": "moyenne"
+  },
+  {
+    "id": "AG-60",
+    "title": "Gouvernance IA : limites de l'agent et réponse aux incidents d'IA",
+    "status": "partial",
+    "evidence": "L'agent n'a qu'un droit de lecture sur la base clients et une liste blanche de trois actions autorisées.",
+    "rationale": "Une partie seulement des éléments attendus est mentionnée.",
+    "confidence": "basse"
+  }
+]

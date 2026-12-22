@@ -2,10 +2,12 @@
 Chaque agent a un mode hors ligne (règles) et un mode LLM. Le LLM n'a jamais le dernier mot :
 ses citations sont vérifiées dans le texte et toute décision reste humaine."""
 import re
+import time
 from dataclasses import dataclass, field
 
 from .kb import BM25, Control, load_controls
 from .llm import parse_json
+from .security import UNTRUSTED_RULE, AuditLog, neutralise, prompt_version, redact, scan_injection, wrap_untrusted
 
 COVERED, PARTIAL, GAP, UNSPEC = "covered", "partial", "gap", "unspecified"
 LABEL = {COVERED: "Couvert", PARTIAL: "Partiel", GAP: "Lacune déclarée", UNSPEC: "Non précisé"}
@@ -150,6 +152,7 @@ JUDGE_SYSTEM = (
     "Tu es un architecte cybersécurité qui relit un dossier d'architecture. Tu juges UNIQUEMENT à partir du texte fourni. "
     "Si le texte ne permet pas de conclure, réponds 'unspecified'. N'invente rien. "
     'Réponds en JSON strict : {"status":"covered|partial|gap|unspecified","evidence":"citation EXACTE copiée du texte ou chaîne vide","rationale":"une phrase"}.'
+    + UNTRUSTED_RULE
 )
 
 
@@ -158,7 +161,7 @@ def judge_llm(control, arch, bm25, llm):
     if not cands:
         return Finding(control, UNSPEC, "", "Aucun passage du texte ne se rapporte à ce contrôle.", "moyenne", True, [])
     user = (f"Contrôle : {control.title}\nExigence : {control.requirement}\nRéférences : {', '.join(control.refs)}\n\n"
-            "Passages du dossier (extraits les plus proches) :\n" + "\n".join(f"- {c}" for c in cands))
+            "Passages du dossier (extraits les plus proches) :\n" + wrap_untrusted(cands))
     try:
         data = parse_json(llm.complete(JUDGE_SYSTEM, user))
         status = data.get("status", UNSPEC)
@@ -181,7 +184,7 @@ def judge_llm(control, arch, bm25, llm):
 CHALLENGE_SYSTEM = (
     "Tu es un architecte cybersécurité exigeant mais constructif. À partir d'un contrôle insuffisamment justifié, "
     "tu poses UNE question précise et proposes 2 alternatives argumentées avec leurs compromis. Tu ne décides pas. "
-    'JSON strict : {"question":"...","alternatives":[{"option":"...","tradeoff":"..."}]}.'
+    'JSON strict : {"question":"...","alternatives":[{"option":"...","tradeoff":"..."}]}.' + UNTRUSTED_RULE
 )
 
 
@@ -191,7 +194,7 @@ def challenge(finding, arch, llm=None):
     if llm is None:
         return base
     user = (f"Contrôle : {c.title} ({', '.join(c.refs)})\nÉtat constaté : {LABEL[finding.status]}\nExtrait du dossier : {finding.evidence or '(rien)'}\n"
-            f"Contexte :\n" + "\n".join(f"- {s}" for s in arch.sentences[:25]))
+            f"Contexte :\n" + wrap_untrusted(arch.sentences[:25]))
     try:
         d = parse_json(llm.complete(CHALLENGE_SYSTEM, user))
         alts = [{"option": str(a.get("option", "")), "tradeoff": str(a.get("tradeoff", ""))} for a in d.get("alternatives", [])][:3]
@@ -202,10 +205,54 @@ def challenge(finding, arch, llm=None):
     return base
 
 
+# ---------------------------------------------------------------- vérificateur
+def verify(findings, arch):
+    """Agent Vérificateur (déterministe) : recoupe chaque verdict avec la base de règles et le texte.
+    - la preuve citée doit exister dans le dossier ;
+    - un « Couvert » doit montrer au moins un élément attendu dans sa preuve, sinon il est rétrogradé en « Partiel ».
+    Retourne le nombre de verdicts corrigés."""
+    corrected = 0
+    haystack = _norm(arch.text + " " + " ".join(arch.sentences))
+    for f in findings:
+        if f.status in (UNSPEC,):
+            continue
+        if f.evidence and _norm(f.evidence) not in haystack:
+            f.status, f.evidence, f.verified, f.confidence = UNSPEC, "", False, "basse"
+            f.rationale = "Vérificateur : preuve introuvable dans le dossier. " + f.rationale
+            corrected += 1
+            continue
+        if f.status == COVERED and f.evidence and not any(_rx(g).search(f.evidence) for g in f.control.patterns):
+            f.status, f.confidence = PARTIAL, "basse"
+            f.rationale = "Vérificateur : la preuve citée ne montre aucun élément attendu par le contrôle. " + f.rationale
+            corrected += 1
+    return corrected
+
+
 # ---------------------------------------------------------------- orchestrateur
-def review(text, llm=None, controls=None, embedder=None):
-    arch = parse_architecture(text)
+def review(text, llm=None, controls=None, embedder=None, audit=None):
+    """Orchestrateur : Extractor -> Retrieval -> Judge -> Verifier -> Challenger. Chaque étape est tracée.
+    Le dossier est traité comme non fiable : les tentatives d'injection sont signalées et neutralisées,
+    et les données sensibles masquées avant tout envoi à un modèle."""
+    audit = audit if audit is not None else AuditLog()
+    trace = []
+
+    def step(name, t0, **info):
+        trace.append({"agent": name, "ms": round((time.perf_counter() - t0) * 1000, 1), **info})
+
+    t0 = time.perf_counter()
+    injections = scan_injection(text)
+    llm_text, masked = (text, {})
+    if llm is not None:
+        llm_text, masked = redact(neutralise(text))
+    arch = parse_architecture(llm_text)  # en mode LLM : version neutralisée et masquée
     controls = controls or load_controls()
+    applicable = [c for c in controls if c.applies_to(text)]
+    step("Extractor", t0, sentences=len(arch.sentences), flows=len(arch.flows), injections=len(injections), masked=sum(masked.values()))
+    audit.record("review.start", mode="llm" if llm else "offline", model=getattr(llm, "model", None),
+                 prompt_version=prompt_version(JUDGE_SYSTEM, CHALLENGE_SYSTEM) if llm else None,
+                 input_sha256=__import__("hashlib").sha256(text.encode()).hexdigest(), injections=len(injections), masked=masked)
+
+    t0 = time.perf_counter()
     bm25 = BM25(arch.sentences)
     retrieval = "BM25"
     if embedder is not None:
@@ -213,16 +260,27 @@ def review(text, llm=None, controls=None, embedder=None):
         from .llm import LLMError
         try:
             hybrid = HybridRetriever(arch.sentences, bm25, embedder)
-            hybrid.prime([c.query for c in controls if c.applies_to(text)])
+            hybrid.prime([c.query for c in applicable])
             bm25, retrieval = hybrid, f"hybride BM25 + embeddings ({embedder.model})"
         except LLMError as e:
             retrieval = f"BM25 seul (embeddings indisponibles : {e})"
-    findings = []
-    for c in controls:
-        if not c.applies_to(text):
-            continue
-        findings.append(judge_llm(c, arch, bm25, llm) if llm else judge_offline(c, arch, bm25))
+    step("Retrieval", t0, controls=len(applicable), method=retrieval)
+
+    t0 = time.perf_counter()
+    findings = [judge_llm(c, arch, bm25, llm) if llm else judge_offline(c, arch, bm25) for c in applicable]
+    step("Judge", t0, verdicts=len(findings))
+
+    t0 = time.perf_counter()
+    corrected = verify(findings, arch)
+    step("Verifier", t0, corrected=corrected)
+
+    t0 = time.perf_counter()
     challenges = {f.control.id: challenge(f, arch, llm) for f in findings if f.status != COVERED}
+    step("Challenger", t0, challenges=len(challenges))
+
+    cnt = {k: sum(1 for f in findings if f.status == k) for k in LABEL}
+    audit.record("review.end", verdicts=cnt, corrected_by_verifier=corrected)
     return {"arch": arch, "findings": findings, "challenges": challenges,
             "flows": flow_findings(arch.flows), "mode": "llm" if llm else "offline", "retrieval": retrieval,
-            "skipped": [c.id for c in controls if not c.applies_to(text)]}
+            "skipped": [c.id for c in controls if not c.applies_to(text)],
+            "security": {"injections": injections, "masked": masked}, "trace": trace, "audit": audit.entries}

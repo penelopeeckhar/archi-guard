@@ -1,6 +1,6 @@
 # Revue d'architecture — boutique-faible
 
-*Généré le 2026-11-29 — mode **offline** — 37 contrôles applicables (14 non applicables) — recherche : BM25.*
+*Généré le 2026-12-22 — mode **offline** — 37 contrôles applicables (23 non applicables) — recherche : BM25.*
 
 > Ce rapport prépare la revue : il pose des questions et signale des points insuffisamment justifiés. **Il ne remplace pas la décision de l'architecte.**
 
@@ -488,5 +488,15 @@
 - **Le rapport ne juge que le texte fourni** : un contrôle « Non précisé » n'est pas forcément absent, il n'est pas documenté.
 - Mode **offline** : détection par motifs et mots-clés, sensible à la formulation (faux négatifs possibles, négations simples seulement).
 - Mode **llm** : chaque citation est vérifiée dans le dossier ; une citation introuvable rétrograde la conclusion en « Non précisé ».
-- La base de références (OWASP Top 10 2021, OWASP LLM, CIS Controls v8, ISO/IEC 27001:2022 Annexe A, RGPD, MITRE ATLAS) est un échantillon ciblé, pas un référentiel exhaustif.
+- La base de références (OWASP Top 10 2021, OWASP LLM, CIS Controls v8, ISO/IEC 27001:2022 Annexe A, RGPD, MITRE ATLAS, EU AI Act, NIST AI RMF, ISO/IEC 42001) est un échantillon ciblé, pas un référentiel exhaustif.
 - Les alternatives proposées sont des pistes argumentées à discuter, pas des recommandations.
+
+## 7. Trace d'exécution des agents
+
+| Agent | Durée (ms) | Détail |
+|---|---|---|
+| Extractor | 4.7 | sentences = 16, flows = 3, injections = 0, masked = 0 |
+| Retrieval | 0.2 | controls = 37, method = BM25 |
+| Judge | 7.1 | verdicts = 37 |
+| Verifier | 0.2 | corrected = 0 |
+| Challenger | 0.0 | challenges = 37 |

@@ -1,0 +1,1603 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "archi-guard",
+          "version": "1.1.0",
+          "informationUri": "https://github.com/penelopeeckhar/archi-guard",
+          "rules": [
+            {
+              "id": "AG-01",
+              "name": "Authentification forte (MFA)",
+              "shortDescription": {
+                "text": "Authentification forte (MFA)"
+              },
+              "fullDescription": {
+                "text": "Les comptes à privilèges et, idéalement, tous les comptes utilisent une authentification multifacteur."
+              },
+              "help": {
+                "text": "Quels comptes sont protégés par MFA, et que se passe-t-il si le second facteur est perdu ou volé ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A07:2021",
+                  "CIS Controls v8 §5",
+                  "ISO 27001 A.8.5 / ISO 27002 §8.5",
+                  "NIS2 art. 21(2)(j)",
+                  "OWASP ASVS (authentification)"
+                ]
+              }
+            },
+            {
+              "id": "AG-02",
+              "name": "Stockage sécurisé des mots de passe",
+              "shortDescription": {
+                "text": "Stockage sécurisé des mots de passe"
+              },
+              "fullDescription": {
+                "text": "Les mots de passe sont stockés avec un algorithme lent et salé (scrypt, Argon2, bcrypt, PBKDF2)."
+              },
+              "help": {
+                "text": "Comment les mots de passe sont-ils hachés (algorithme, sel, coût) ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A02:2021",
+                  "OWASP A07:2021",
+                  "OWASP ASVS (authentification)"
+                ]
+              }
+            },
+            {
+              "id": "AG-04",
+              "name": "Contrôle d'accès et moindre privilège",
+              "shortDescription": {
+                "text": "Contrôle d'accès et moindre privilège"
+              },
+              "fullDescription": {
+                "text": "Chaque requête est autorisée côté serveur selon un rôle ; les droits sont minimaux."
+              },
+              "help": {
+                "text": "Où l'autorisation est-elle vérifiée (côté serveur ?) et comment les droits sont-ils limités au strict nécessaire ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A01:2021",
+                  "CIS Controls v8 §6",
+                  "ISO 27001 A.5.15 / ISO 27002 §5.15",
+                  "ISO 27001 A.8.3 / ISO 27002 §8.3",
+                  "OWASP ASVS (contrôle d'accès)"
+                ]
+              }
+            },
+            {
+              "id": "AG-05",
+              "name": "Séparation et protection des fonctions d'administration",
+              "shortDescription": {
+                "text": "Séparation et protection des fonctions d'administration"
+              },
+              "fullDescription": {
+                "text": "L'attribution du rôle admin est contrôlée hors de l'application et l'administration exige une authentification renforcée."
+              },
+              "help": {
+                "text": "Comment un compte devient-il administrateur, et qu'est-ce qui empêche une session admin volée de créer d'autres admins ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A01:2021",
+                  "OWASP A04:2021"
+                ]
+              }
+            },
+            {
+              "id": "AG-06",
+              "name": "Validation des entrées et prévention des injections",
+              "shortDescription": {
+                "text": "Validation des entrées et prévention des injections"
+              },
+              "fullDescription": {
+                "text": "Requêtes paramétrées, validation et limites de taille sur toutes les entrées."
+              },
+              "help": {
+                "text": "Comment les entrées sont-elles validées et comment les requêtes de base de données sont-elles construites ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A03:2021",
+                  "CIS Controls v8 §16",
+                  "OWASP ASVS (validation, assainissement)"
+                ]
+              }
+            },
+            {
+              "id": "AG-07",
+              "name": "Sortie sûre (XSS) et politique CSP",
+              "shortDescription": {
+                "text": "Sortie sûre (XSS) et politique CSP"
+              },
+              "fullDescription": {
+                "text": "Le contenu utilisateur n'est pas interprété comme du code ; une CSP restrictive est appliquée."
+              },
+              "help": {
+                "text": "Comment le contenu fourni par les utilisateurs est-il affiché, et quelle politique CSP s'applique ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A03:2021",
+                  "OWASP A05:2021"
+                ]
+              }
+            },
+            {
+              "id": "AG-08",
+              "name": "Protection CSRF",
+              "shortDescription": {
+                "text": "Protection CSRF"
+              },
+              "fullDescription": {
+                "text": "Les actions sensibles sont protégées contre les requêtes forgées depuis un autre site."
+              },
+              "help": {
+                "text": "Quelle protection empêche un site tiers de déclencher une action au nom d'un utilisateur connecté ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A01:2021",
+                  "OWASP A04:2021"
+                ]
+              }
+            },
+            {
+              "id": "AG-09",
+              "name": "Chiffrement des flux (TLS)",
+              "shortDescription": {
+                "text": "Chiffrement des flux (TLS)"
+              },
+              "fullDescription": {
+                "text": "Tous les flux traversant un réseau non maîtrisé sont chiffrés (TLS) avec HSTS."
+              },
+              "help": {
+                "text": "Quels flux sont chiffrés, avec quelle version de TLS, et lesquels ne le sont pas ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A02:2021",
+                  "CIS Controls v8 §3",
+                  "ISO 27001 A.8.24 / ISO 27002 §8.24",
+                  "NIS2 art. 21(2)(j)",
+                  "OWASP ASVS (communications)"
+                ]
+              }
+            },
+            {
+              "id": "AG-10",
+              "name": "Chiffrement des données au repos",
+              "shortDescription": {
+                "text": "Chiffrement des données au repos"
+              },
+              "fullDescription": {
+                "text": "Les données sensibles et les sauvegardes sont chiffrées au repos, avec une gestion des clés."
+              },
+              "help": {
+                "text": "Quelles données sont chiffrées au repos, avec quelle clé, et où est stockée cette clé ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A02:2021",
+                  "CIS Controls v8 §3",
+                  "ISO 27001 A.8.24 / ISO 27002 §8.24",
+                  "OWASP ASVS (protection des données)"
+                ]
+              }
+            },
+            {
+              "id": "AG-11",
+              "name": "Gestion des secrets",
+              "shortDescription": {
+                "text": "Gestion des secrets"
+              },
+              "fullDescription": {
+                "text": "Aucun secret dans le code ou le dépôt ; stockage dédié avec droits restreints."
+              },
+              "help": {
+                "text": "Où sont stockés les secrets (clés d'API, mots de passe), qui y a accès et comment détecte-t-on une fuite ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A05:2021",
+                  "OWASP A02:2021"
+                ]
+              }
+            },
+            {
+              "id": "AG-12",
+              "name": "Journalisation et audit",
+              "shortDescription": {
+                "text": "Journalisation et audit"
+              },
+              "fullDescription": {
+                "text": "Les événements de sécurité sont journalisés, protégés et conservés."
+              },
+              "help": {
+                "text": "Quels événements sont journalisés, où, avec quelle durée de conservation et quelle protection d'intégrité ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A09:2021",
+                  "CIS Controls v8 §8",
+                  "ISO 27001 A.8.15 / ISO 27002 §8.15",
+                  "OWASP ASVS (erreurs et journalisation)"
+                ]
+              }
+            },
+            {
+              "id": "AG-13",
+              "name": "Supervision, détection et indicateurs",
+              "shortDescription": {
+                "text": "Supervision, détection et indicateurs"
+              },
+              "fullDescription": {
+                "text": "Des indicateurs (KPI/KRI) et des alertes permettent de détecter une attaque en cours."
+              },
+              "help": {
+                "text": "Comment saura-t-on qu'une attaque est en cours, avec quels seuils et qui est alerté ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A09:2021",
+                  "CIS Controls v8 §13",
+                  "ISO 27001 A.8.16 / ISO 27002 §8.16"
+                ]
+              }
+            },
+            {
+              "id": "AG-14",
+              "name": "Limitation de débit et résistance au déni de service",
+              "shortDescription": {
+                "text": "Limitation de débit et résistance au déni de service"
+              },
+              "fullDescription": {
+                "text": "Limites de débit par IP/compte, tailles de requêtes bornées, protection en frontal."
+              },
+              "help": {
+                "text": "Que se passe-t-il si un attaquant envoie 10 000 requêtes par minute ? Où les limites sont-elles appliquées ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A04:2021",
+                  "OWASP A05:2021",
+                  "OWASP ASVS (logique métier)"
+                ]
+              }
+            },
+            {
+              "id": "AG-15",
+              "name": "Configuration sécurisée et durcissement",
+              "shortDescription": {
+                "text": "Configuration sécurisée et durcissement"
+              },
+              "fullDescription": {
+                "text": "Configuration durcie (en-têtes de sécurité, utilisateur non root, services inutiles désactivés)."
+              },
+              "help": {
+                "text": "Quelles mesures de durcissement sont appliquées et comment vérifie-t-on qu'elles le restent ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A05:2021",
+                  "CIS Controls v8 §4",
+                  "OWASP ASVS (configuration)",
+                  "ISO 27002 §8.9"
+                ]
+              }
+            },
+            {
+              "id": "AG-16",
+              "name": "Gestion des composants vulnérables",
+              "shortDescription": {
+                "text": "Gestion des composants vulnérables"
+              },
+              "fullDescription": {
+                "text": "Les dépendances sont inventoriées et analysées régulièrement."
+              },
+              "help": {
+                "text": "Comment les dépendances vulnérables sont-elles détectées et corrigées, à quelle fréquence ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A06:2021",
+                  "CIS Controls v8 §7",
+                  "ISO 27001 A.8.8 / ISO 27002 §8.8"
+                ]
+              }
+            },
+            {
+              "id": "AG-18",
+              "name": "Sauvegarde et restauration testée",
+              "shortDescription": {
+                "text": "Sauvegarde et restauration testée"
+              },
+              "fullDescription": {
+                "text": "Sauvegardes régulières, chiffrées, avec restauration testée et objectifs RTO/RPO."
+              },
+              "help": {
+                "text": "Quelle perte de données maximale est acceptable (RPO), en combien de temps repart-on (RTO) et la restauration a-t-elle été testée ?"
+              },
+              "properties": {
+                "references": [
+                  "CIS Controls v8 §11",
+                  "ISO 27001 A.8.13 / ISO 27002 §8.13"
+                ]
+              }
+            },
+            {
+              "id": "AG-19",
+              "name": "Plan de réponse aux incidents et de continuité",
+              "shortDescription": {
+                "text": "Plan de réponse aux incidents et de continuité"
+              },
+              "fullDescription": {
+                "text": "Un plan documenté couvre détection, confinement, éradication, restauration et notification."
+              },
+              "help": {
+                "text": "Qui fait quoi, dans quel ordre, en cas de compromission, et qui prévient les personnes concernées et l'autorité ?"
+              },
+              "properties": {
+                "references": [
+                  "CIS Controls v8 §17",
+                  "ISO/IEC 27001",
+                  "ISO 27001 A.5.24–A.5.26",
+                  "NIS2 art. 21(2)(b)(c)"
+                ]
+              }
+            },
+            {
+              "id": "AG-22",
+              "name": "Protection des données personnelles",
+              "shortDescription": {
+                "text": "Protection des données personnelles"
+              },
+              "fullDescription": {
+                "text": "Minimisation, base légale, droits des personnes (accès, effacement), notification des violations."
+              },
+              "help": {
+                "text": "Quelles données personnelles sont collectées, pourquoi, combien de temps, et comment une personne exerce-t-elle ses droits ?"
+              },
+              "properties": {
+                "references": [
+                  "RGPD",
+                  "Loi 09-08",
+                  "CIS Controls v8 §3",
+                  "RGPD art. 5 et 32"
+                ]
+              }
+            },
+            {
+              "id": "AG-23",
+              "name": "Analyse de risques et modélisation des menaces",
+              "shortDescription": {
+                "text": "Analyse de risques et modélisation des menaces"
+              },
+              "fullDescription": {
+                "text": "Les risques sont identifiés, notés, traités et relus ; les scénarios d'attaque guident les choix."
+              },
+              "help": {
+                "text": "Quels scénarios d'attaque ont guidé la conception, et quels risques sont acceptés explicitement ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A04:2021",
+                  "ISO/IEC 27001",
+                  "MITRE ATT&CK",
+                  "NIS2 art. 21(2)(a)"
+                ]
+              }
+            },
+            {
+              "id": "AG-24",
+              "name": "Traitement sûr des fichiers téléversés",
+              "shortDescription": {
+                "text": "Traitement sûr des fichiers téléversés"
+              },
+              "fullDescription": {
+                "text": "Les fichiers reçus sont validés, ré-encodés ou analysés, stockés sous un nom aléatoire et servis sans exécution."
+              },
+              "help": {
+                "text": "Que devient un fichier malveillant envoyé comme photo ou pièce jointe ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP A04:2021",
+                  "OWASP A08:2021",
+                  "OWASP ASVS (fichiers et ressources)"
+                ]
+              }
+            },
+            {
+              "id": "AG-29",
+              "name": "Minimisation et durée de conservation",
+              "shortDescription": {
+                "text": "Minimisation et durée de conservation"
+              },
+              "fullDescription": {
+                "text": "Seules les données nécessaires sont collectées et une durée de conservation est définie, avec purge ou anonymisation à l'échéance."
+              },
+              "help": {
+                "text": "Quelles données sont réellement nécessaires, et que devient chaque donnée après la durée prévue ?"
+              },
+              "properties": {
+                "references": [
+                  "RGPD art. 5(1)(c) et (e)",
+                  "Loi 09-08"
+                ]
+              }
+            },
+            {
+              "id": "AG-30",
+              "name": "Droits des personnes (accès, export, effacement)",
+              "shortDescription": {
+                "text": "Droits des personnes (accès, export, effacement)"
+              },
+              "fullDescription": {
+                "text": "Une personne peut obtenir une copie de ses données et demander leur suppression, avec un processus et un délai définis."
+              },
+              "help": {
+                "text": "Comment une personne obtient-elle ses données ou leur suppression, en combien de temps, et qu'advient-il des sauvegardes ?"
+              },
+              "properties": {
+                "references": [
+                  "RGPD art. 15 à 20",
+                  "Loi 09-08"
+                ]
+              }
+            },
+            {
+              "id": "AG-31",
+              "name": "Notification des violations de données",
+              "shortDescription": {
+                "text": "Notification des violations de données"
+              },
+              "fullDescription": {
+                "text": "Une procédure permet de qualifier une violation et de notifier l'autorité (72 h dans le RGPD) et, si besoin, les personnes concernées."
+              },
+              "help": {
+                "text": "Qui décide qu'une fuite est notifiable, qui prévient l'autorité, et avec quelles informations sous 72 h ?"
+              },
+              "properties": {
+                "references": [
+                  "RGPD art. 33 et 34",
+                  "Loi 09-08"
+                ]
+              }
+            },
+            {
+              "id": "AG-32",
+              "name": "Protection dès la conception et analyse d'impact (AIPD)",
+              "shortDescription": {
+                "text": "Protection dès la conception et analyse d'impact (AIPD)"
+              },
+              "fullDescription": {
+                "text": "Les risques pour la vie privée sont analysés avant la mise en œuvre (AIPD si traitement à risque) et les mesures de protection sont prévues dès la conception."
+              },
+              "help": {
+                "text": "Quelle analyse de risque vie privée a été faite, et quelles données pourraient être pseudonymisées ou supprimées ?"
+              },
+              "properties": {
+                "references": [
+                  "RGPD art. 25 et 35"
+                ]
+              }
+            },
+            {
+              "id": "AG-33",
+              "name": "Sous-traitants et transferts hors UE",
+              "shortDescription": {
+                "text": "Sous-traitants et transferts hors UE"
+              },
+              "fullDescription": {
+                "text": "Les prestataires qui traitent des données ont un contrat (sous-traitance) et les transferts hors UE reposent sur un mécanisme de transfert valable."
+              },
+              "help": {
+                "text": "Quelles données quittent le système vers quels prestataires, dans quel pays, et sous quel contrat ?"
+              },
+              "properties": {
+                "references": [
+                  "RGPD art. 28 et 44 à 46",
+                  "ISO 27001 A.5.23 / ISO 27002 §5.23"
+                ]
+              }
+            },
+            {
+              "id": "AG-34",
+              "name": "Gestion des fournisseurs et services cloud",
+              "shortDescription": {
+                "text": "Gestion des fournisseurs et services cloud"
+              },
+              "fullDescription": {
+                "text": "Les exigences de sécurité envers les fournisseurs sont définies, évaluées et revues, y compris pour les services cloud."
+              },
+              "help": {
+                "text": "Que se passe-t-il si un fournisseur est compromis ou s'arrête, et comment sa sécurité est-elle évaluée ?"
+              },
+              "properties": {
+                "references": [
+                  "ISO 27001 A.5.19 à A.5.23",
+                  "NIS2 art. 21(2)(d)"
+                ]
+              }
+            },
+            {
+              "id": "AG-35",
+              "name": "Politique cryptographique et gestion des clés",
+              "shortDescription": {
+                "text": "Politique cryptographique et gestion des clés"
+              },
+              "fullDescription": {
+                "text": "Algorithmes éprouvés, clés générées et stockées de façon sûre, rotation et révocation définies."
+              },
+              "help": {
+                "text": "Quels algorithmes et quelles clés, où sont-elles stockées, qui peut les lire, et comment les renouvelle-t-on après une fuite ?"
+              },
+              "properties": {
+                "references": [
+                  "ISO 27001 A.8.24 / ISO 27002 §8.24",
+                  "OWASP A02:2021",
+                  "NIS2 art. 21(2)(h)"
+                ]
+              }
+            },
+            {
+              "id": "AG-36",
+              "name": "Continuité d'activité : impact, RTO et RPO",
+              "shortDescription": {
+                "text": "Continuité d'activité : impact, RTO et RPO"
+              },
+              "fullDescription": {
+                "text": "Les services critiques ont une durée d'interruption (RTO) et une perte de données (RPO) tolérables, avec un plan de reprise testé."
+              },
+              "help": {
+                "text": "Combien de temps le service peut-il être arrêté, combien de données peut-on perdre, et le plan de reprise a-t-il été testé ?"
+              },
+              "properties": {
+                "references": [
+                  "ISO 27001 A.5.30 / ISO 27002 §5.30",
+                  "CIS Controls v8 §11"
+                ]
+              }
+            },
+            {
+              "id": "AG-37",
+              "name": "Revue périodique des accès et départs",
+              "shortDescription": {
+                "text": "Revue périodique des accès et départs"
+              },
+              "fullDescription": {
+                "text": "Les droits sont revus à intervalle régulier, les comptes inactifs sont désactivés et les accès retirés au départ d'une personne."
+              },
+              "help": {
+                "text": "Qui vérifie régulièrement qui a accès à quoi, et que devient un compte administrateur quand une personne part ?"
+              },
+              "properties": {
+                "references": [
+                  "ISO 27001 A.5.18 / ISO 27002 §5.18",
+                  "CIS Controls v8 §5",
+                  "NIS2 art. 21(2)(i)"
+                ]
+              }
+            },
+            {
+              "id": "AG-38",
+              "name": "Développement sécurisé et revue de code",
+              "shortDescription": {
+                "text": "Développement sécurisé et revue de code"
+              },
+              "fullDescription": {
+                "text": "Le code est relu et testé (analyse statique, dépendances, tests de sécurité) avant mise en production."
+              },
+              "help": {
+                "text": "Quels contrôles automatiques et humains passent avant la mise en production ?"
+              },
+              "properties": {
+                "references": [
+                  "ISO 27001 A.8.28 et A.8.29",
+                  "OWASP A04:2021",
+                  "NIS2 art. 21(2)(e)"
+                ]
+              }
+            },
+            {
+              "id": "AG-43",
+              "name": "Politique de sécurité, rôles et responsabilités",
+              "shortDescription": {
+                "text": "Politique de sécurité, rôles et responsabilités"
+              },
+              "fullDescription": {
+                "text": "Une politique de sécurité approuvée par la direction existe, avec des rôles et des responsabilités nommés (RSSI, propriétaires de risque)."
+              },
+              "help": {
+                "text": "Qui est responsable de la sécurité de ce système, et quelle politique approuvée s'applique ?"
+              },
+              "properties": {
+                "references": [
+                  "NIS2 art. 21(2)(a)",
+                  "ISO 27002 §5.1 et §5.2",
+                  "ISO 27001 clause 5"
+                ]
+              }
+            },
+            {
+              "id": "AG-44",
+              "name": "Sensibilisation et formation à la sécurité",
+              "shortDescription": {
+                "text": "Sensibilisation et formation à la sécurité"
+              },
+              "fullDescription": {
+                "text": "Les utilisateurs et les administrateurs reçoivent une sensibilisation régulière (hameçonnage, mots de passe, signalement des incidents)."
+              },
+              "help": {
+                "text": "Comment les utilisateurs et administrateurs apprennent-ils à reconnaître et signaler une attaque ?"
+              },
+              "properties": {
+                "references": [
+                  "NIS2 art. 21(2)(g)",
+                  "ISO 27002 §6.3"
+                ]
+              }
+            },
+            {
+              "id": "AG-45",
+              "name": "Évaluation de l'efficacité des mesures de sécurité",
+              "shortDescription": {
+                "text": "Évaluation de l'efficacité des mesures de sécurité"
+              },
+              "fullDescription": {
+                "text": "Les mesures sont évaluées régulièrement (audit, test d'intrusion, indicateurs) et les écarts sont suivis jusqu'à correction."
+              },
+              "help": {
+                "text": "Comment sait-on que les mesures fonctionnent, et qui suit la correction des écarts ?"
+              },
+              "properties": {
+                "references": [
+                  "NIS2 art. 21(2)(f)",
+                  "ISO 27002 §5.35 et §5.36"
+                ]
+              }
+            },
+            {
+              "id": "AG-46",
+              "name": "Inventaire des actifs et classification des données",
+              "shortDescription": {
+                "text": "Inventaire des actifs et classification des données"
+              },
+              "fullDescription": {
+                "text": "Les actifs (serveurs, services, données) sont inventoriés avec un propriétaire, et les données sont classées selon leur sensibilité."
+              },
+              "help": {
+                "text": "Quels sont les actifs et les données du système, qui en est responsable, et quel est leur niveau de sensibilité ?"
+              },
+              "properties": {
+                "references": [
+                  "ISO 27002 §5.9 et §5.12",
+                  "CIS Controls v8 §1 et §3",
+                  "NIS2 art. 21(2)(i)"
+                ]
+              }
+            },
+            {
+              "id": "AG-47",
+              "name": "Séparation des environnements et gestion des changements",
+              "shortDescription": {
+                "text": "Séparation des environnements et gestion des changements"
+              },
+              "fullDescription": {
+                "text": "Développement, test et production sont séparés, les données de production ne servent pas aux tests, et les changements sont validés avant mise en production."
+              },
+              "help": {
+                "text": "Où sont testés les changements, avec quelles données, et qui les valide avant la production ?"
+              },
+              "properties": {
+                "references": [
+                  "ISO 27002 §8.31 et §8.32"
+                ]
+              }
+            },
+            {
+              "id": "AG-49",
+              "name": "Gestion des erreurs et fuite d'information",
+              "shortDescription": {
+                "text": "Gestion des erreurs et fuite d'information"
+              },
+              "fullDescription": {
+                "text": "Les messages d'erreur sont génériques côté utilisateur, les détails techniques vont dans les journaux, et le mode debug est désactivé en production."
+              },
+              "help": {
+                "text": "Que voit un utilisateur quand une erreur se produit, et où sont les détails techniques ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP ASVS (erreurs et journalisation)",
+                  "OWASP A05:2021"
+                ]
+              }
+            },
+            {
+              "id": "AG-50",
+              "name": "Logique métier et résistance à l'abus",
+              "shortDescription": {
+                "text": "Logique métier et résistance à l'abus"
+              },
+              "fullDescription": {
+                "text": "Les règles métier sensibles (paiement, quotas, étapes d'un parcours) sont contrôlées côté serveur et limitées contre l'automatisation et l'abus."
+              },
+              "help": {
+                "text": "Quelles règles métier un attaquant pourrait-il contourner en rejouant ou en réordonnant les requêtes ?"
+              },
+              "properties": {
+                "references": [
+                  "OWASP ASVS (logique métier)",
+                  "OWASP API Top 10"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "AG-01",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Authentification forte (MFA). Le texte décrit une absence ou une limite sur ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-01:gap"
+          }
+        },
+        {
+          "ruleId": "AG-02",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Stockage sécurisé des mots de passe. Le texte décrit une pratique contraire à l'exigence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-02:gap"
+          }
+        },
+        {
+          "ruleId": "AG-04",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Contrôle d'accès et moindre privilège. Le texte décrit une pratique contraire à l'exigence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-04:gap"
+          }
+        },
+        {
+          "ruleId": "AG-05",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Séparation et protection des fonctions d'administration. Le texte décrit une absence ou une limite sur ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-05:gap"
+          }
+        },
+        {
+          "ruleId": "AG-06",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Validation des entrées et prévention des injections. Le texte décrit une pratique contraire à l'exigence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-06:gap"
+          }
+        },
+        {
+          "ruleId": "AG-07",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Sortie sûre (XSS) et politique CSP. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-07:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-08",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Protection CSRF. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-08:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-09",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Chiffrement des flux (TLS). Le texte décrit une pratique contraire à l'exigence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-09:gap"
+          }
+        },
+        {
+          "ruleId": "AG-10",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Chiffrement des données au repos. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-10:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-11",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Gestion des secrets. Le texte décrit une pratique contraire à l'exigence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-11:gap"
+          }
+        },
+        {
+          "ruleId": "AG-12",
+          "ruleIndex": 10,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Journalisation et audit. Le texte décrit une absence ou une limite sur ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-12:gap"
+          }
+        },
+        {
+          "ruleId": "AG-13",
+          "ruleIndex": 11,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Supervision, détection et indicateurs. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-13:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-14",
+          "ruleIndex": 12,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Limitation de débit et résistance au déni de service. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-14:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-15",
+          "ruleIndex": 13,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Configuration sécurisée et durcissement. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-15:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-16",
+          "ruleIndex": 14,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Gestion des composants vulnérables. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-16:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-18",
+          "ruleIndex": 15,
+          "level": "warning",
+          "message": {
+            "text": "Partiel : Sauvegarde et restauration testée. Une partie seulement des éléments attendus est mentionnée."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-18:partial"
+          }
+        },
+        {
+          "ruleId": "AG-19",
+          "ruleIndex": 16,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Plan de réponse aux incidents et de continuité. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-19:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-22",
+          "ruleIndex": 17,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Protection des données personnelles. Le texte décrit une pratique contraire à l'exigence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-22:gap"
+          }
+        },
+        {
+          "ruleId": "AG-23",
+          "ruleIndex": 18,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Analyse de risques et modélisation des menaces. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-23:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-24",
+          "ruleIndex": 19,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Traitement sûr des fichiers téléversés. Le texte décrit une pratique contraire à l'exigence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-24:gap"
+          }
+        },
+        {
+          "ruleId": "AG-29",
+          "ruleIndex": 20,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Minimisation et durée de conservation. Le texte décrit une pratique contraire à l'exigence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-29:gap"
+          }
+        },
+        {
+          "ruleId": "AG-30",
+          "ruleIndex": 21,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Droits des personnes (accès, export, effacement). Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-30:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-31",
+          "ruleIndex": 22,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Notification des violations de données. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-31:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-32",
+          "ruleIndex": 23,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Protection dès la conception et analyse d'impact (AIPD). Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-32:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-33",
+          "ruleIndex": 24,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Sous-traitants et transferts hors UE. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-33:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-34",
+          "ruleIndex": 25,
+          "level": "warning",
+          "message": {
+            "text": "Partiel : Gestion des fournisseurs et services cloud. Une partie seulement des éléments attendus est mentionnée."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-34:partial"
+          }
+        },
+        {
+          "ruleId": "AG-35",
+          "ruleIndex": 26,
+          "level": "error",
+          "message": {
+            "text": "Lacune déclarée : Politique cryptographique et gestion des clés. Le texte décrit une pratique contraire à l'exigence."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-35:gap"
+          }
+        },
+        {
+          "ruleId": "AG-36",
+          "ruleIndex": 27,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Continuité d'activité : impact, RTO et RPO. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-36:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-37",
+          "ruleIndex": 28,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Revue périodique des accès et départs. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-37:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-38",
+          "ruleIndex": 29,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Développement sécurisé et revue de code. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-38:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-43",
+          "ruleIndex": 30,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Politique de sécurité, rôles et responsabilités. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-43:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-44",
+          "ruleIndex": 31,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Sensibilisation et formation à la sécurité. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-44:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-45",
+          "ruleIndex": 32,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Évaluation de l'efficacité des mesures de sécurité. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-45:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-46",
+          "ruleIndex": 33,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Inventaire des actifs et classification des données. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-46:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-47",
+          "ruleIndex": 34,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Séparation des environnements et gestion des changements. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-47:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-49",
+          "ruleIndex": 35,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Gestion des erreurs et fuite d'information. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-49:unspecified"
+          }
+        },
+        {
+          "ruleId": "AG-50",
+          "ruleIndex": 36,
+          "level": "note",
+          "message": {
+            "text": "Non précisé : Logique métier et résistance à l'abus. Le texte ne mentionne pas ce point."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/boutique-faible.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "controlStatus": "AG-50:unspecified"
+          }
+        }
+      ]
+    }
+  ]
+}

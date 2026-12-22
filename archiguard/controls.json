@@ -1418,5 +1418,277 @@
     "simple, un secret compromis ouvre tout"
    ]
   ]
+ },
+ {
+  "id": "AG-52",
+  "title": "Gouvernance IA : inventaire et classification des risques",
+  "refs": [
+   "EU AI Act art. 6 et annexe III",
+   "ISO/IEC 42001 (système de management de l'IA)",
+   "NIST AI RMF (GOVERN, MAP)"
+  ],
+  "requirement": "Les systèmes d'IA sont inventoriés et classés par niveau de risque (interdit, haut risque, risque limité, minimal) avec un responsable désigné.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle d'ia|intelligence artificielle|machine learning|apprentissage automatique|ia générative",
+  "patterns": [
+   [
+    "inventaire|registre des (systèmes|modèles)|cartographie des (systèmes|usages)"
+   ],
+   [
+    "haut risque|niveau de risque|classification|classé|annexe iii|risque limité"
+   ]
+  ],
+  "question": "Quels systèmes d'IA sont en service, quel est leur niveau de risque et qui en répond ?",
+  "alternatives": [
+   [
+    "Registre central des systèmes d'IA avec niveau de risque et propriétaire",
+    "visibilité complète, demande une mise à jour continue"
+   ],
+   [
+    "Déclaration au cas par cas par chaque équipe",
+    "léger, angles morts probables (IA fantôme)"
+   ]
+  ]
+ },
+ {
+  "id": "AG-53",
+  "title": "Gouvernance IA : supervision humaine",
+  "refs": [
+   "EU AI Act art. 14",
+   "NIST AI RMF (GOVERN)",
+   "ISO/IEC 42001"
+  ],
+  "requirement": "Une personne qualifiée peut comprendre, contester, corriger ou arrêter les décisions du système d'IA avant qu'elles aient un effet important.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle d'ia|intelligence artificielle|machine learning|apprentissage automatique|ia générative",
+  "patterns": [
+   [
+    "validation humaine|supervision humaine|human[- ]in[- ]the[- ]loop|revue humaine|décision (finale )?(reste |est )?(laissée |prise )?(à|par) (l'humain|un humain|l'architecte|un opérateur)|approbation manuelle"
+   ],
+   [
+    "arrêt d'urgence|kill switch|désactiv\\w+|annul\\w+|contest\\w+|dérogation|escalad\\w+"
+   ]
+  ],
+  "question": "Quelles décisions de l'IA sont validées par un humain, et comment l'arrêter ou la contourner en cas de dérive ?",
+  "alternatives": [
+   [
+    "Validation humaine obligatoire pour les décisions à impact + bouton d'arrêt",
+    "contrôle fort, ralentit le traitement"
+   ],
+   [
+    "Contrôle humain par échantillonnage a posteriori",
+    "rapide, des erreurs passent avant d'être vues"
+   ]
+  ]
+ },
+ {
+  "id": "AG-54",
+  "title": "Gouvernance IA : qualité et provenance des données",
+  "refs": [
+   "EU AI Act art. 10",
+   "NIST AI RMF (MAP)",
+   "ISO/IEC 42001"
+  ],
+  "requirement": "Les données d'entraînement, de test et de référence (dont le corpus RAG) ont une provenance, une qualité et une licence documentées ; les biais sont examinés.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle d'ia|intelligence artificielle|machine learning|apprentissage automatique|ia générative",
+  "patterns": [
+   [
+    "provenance|origine des données|source des documents|jeu de données documenté|datasheet|licence des données"
+   ],
+   [
+    "biais|représentativité|qualité des données|nettoyage|dédoublonnage|contrôle qualité"
+   ]
+  ],
+  "question": "D'où viennent les données du modèle ou du corpus RAG, et comment sont-elles contrôlées (qualité, droits, biais) ?",
+  "alternatives": [
+   [
+    "Catalogue des sources avec propriétaire, licence et contrôles de qualité",
+    "traçabilité nette, charge de maintenance"
+   ],
+   [
+    "Corpus constitué librement sans suivi de provenance",
+    "rapide, risque juridique et de biais non maîtrisé"
+   ]
+  ]
+ },
+ {
+  "id": "AG-55",
+  "title": "Gouvernance IA : journalisation et traçabilité des décisions",
+  "refs": [
+   "EU AI Act art. 12",
+   "ISO/IEC 42001",
+   "NIST AI RMF (MEASURE)"
+  ],
+  "requirement": "Les entrées, la version du modèle, la version du prompt, les sources utilisées et les sorties sont journalisées de façon à pouvoir reconstituer une décision.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle d'ia|intelligence artificielle|machine learning|apprentissage automatique|ia générative",
+  "patterns": [
+   [
+    "journal d'audit|audit log|traçabilité|trace d'exécution|piste d'audit|journalis\\w+ (des )?(requêtes|décisions|appels)"
+   ],
+   [
+    "version du (modèle|prompt)|horodat\\w+|hachage|chaîne de hachage|immuable|infalsifiable|conservation"
+   ]
+  ],
+  "question": "Peut-on reconstituer pourquoi l'IA a rendu telle décision : quel modèle, quel prompt, quelles sources ?",
+  "alternatives": [
+   [
+    "Journal d'audit signé ou chaîné (modèle, version du prompt, sources, sortie)",
+    "reconstitution fiable, volume et données personnelles à gérer"
+   ],
+   [
+    "Logs applicatifs standard sans versions ni sources",
+    "simple, insuffisant pour justifier une décision"
+   ]
+  ]
+ },
+ {
+  "id": "AG-56",
+  "title": "Gouvernance IA : transparence envers les utilisateurs",
+  "refs": [
+   "EU AI Act art. 50",
+   "NIST AI RMF (GOVERN)",
+   "RGPD art. 13-14 et 22"
+  ],
+  "requirement": "Les utilisateurs savent qu'ils interagissent avec une IA, reçoivent une information sur ses limites et peuvent demander un avis humain.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle d'ia|intelligence artificielle|machine learning|apprentissage automatique|ia générative",
+  "patterns": [
+   [
+    "information (de l'utilisateur|des utilisateurs)|mention|avertissement|transparence|notice|contenu (généré|produit) par (une )?ia|vous (parlez|interagissez) avec une ia"
+   ],
+   [
+    "limites|marge d'erreur|recours|demander (un|une) (avis|revue|intervention) humain\\w*|droit d'opposition|contestation"
+   ]
+  ],
+  "question": "Comment l'utilisateur sait-il qu'il parle à une IA, et comment obtient-il un avis humain ?",
+  "alternatives": [
+   [
+    "Mention explicite dans l'interface + lien vers un recours humain",
+    "conforme et clair, ajoute un parcours de recours"
+   ],
+   [
+    "Mention dans les conditions générales seulement",
+    "peu coûteux, rarement lue donc peu protectrice"
+   ]
+  ]
+ },
+ {
+  "id": "AG-57",
+  "title": "Gouvernance IA : analyse de risques et d'impact avant mise en service",
+  "refs": [
+   "EU AI Act art. 9",
+   "NIST AI RMF (MAP)",
+   "ISO/IEC 42001",
+   "RGPD art. 35 (AIPD)"
+  ],
+  "requirement": "Une analyse de risques (sécurité, droits des personnes, usages détournés) est menée avant le déploiement et mise à jour à chaque évolution majeure.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle d'ia|intelligence artificielle|machine learning|apprentissage automatique|ia générative",
+  "patterns": [
+   [
+    "analyse de risques?|analyse d'impact|aipd|dpia|evaluation des risques|évaluation des risques|modélisation des menaces|threat model\\w*"
+   ],
+   [
+    "avant (la )?(mise en|déploiement|production)|à chaque (évolution|version)|mise à jour|revue périodique|registre des risques"
+   ]
+  ],
+  "question": "Quelle analyse de risques a précédé la mise en service, et quand est-elle refaite ?",
+  "alternatives": [
+   [
+    "Analyse de risques IA + AIPD avant déploiement, revue à chaque version majeure",
+    "anticipation, demande du temps et des compétences"
+   ],
+   [
+    "Analyse informelle en cours de projet",
+    "rapide, non reproductible ni auditable"
+   ]
+  ]
+ },
+ {
+  "id": "AG-58",
+  "title": "Gouvernance IA : évaluation continue (précision, biais, robustesse)",
+  "refs": [
+   "EU AI Act art. 15",
+   "NIST AI RMF (MEASURE, MANAGE)",
+   "ISO/IEC 42001"
+  ],
+  "requirement": "Les performances du système d'IA (précision, biais, robustesse, dérive) sont mesurées sur un jeu de test avant mise en service puis en continu.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle d'ia|intelligence artificielle|machine learning|apprentissage automatique|ia générative",
+  "patterns": [
+   [
+    "jeu de test|jeu d'évaluation|banc d'essai|benchmark|cas annotés|évaluation (automatique|continue)|tests? de régression"
+   ],
+   [
+    "précision|rappel|taux d'erreur|faux positifs?|dérive|drift|suivi des performances|métriques?"
+   ]
+  ],
+  "question": "Comment mesure-t-on que l'IA reste fiable : quels cas de test, quelles métriques, à quelle fréquence ?",
+  "alternatives": [
+   [
+    "Jeu de cas annotés + métriques suivies à chaque version et en production",
+    "détection précoce des régressions, coût d'annotation"
+   ],
+   [
+    "Vérification manuelle ponctuelle",
+    "peu coûteux, dérives détectées tard"
+   ]
+  ]
+ },
+ {
+  "id": "AG-59",
+  "title": "Gouvernance IA : fournisseurs de modèles et données transmises",
+  "refs": [
+   "ISO/IEC 42001 (tiers)",
+   "RGPD art. 28 et 44-46",
+   "NIST AI RMF (GOVERN)",
+   "EU AI Act art. 25"
+  ],
+  "requirement": "Les fournisseurs de modèles sont évalués, liés par contrat (sous-traitance, conservation, localisation) et seules les données nécessaires leur sont envoyées.",
+  "applies_if": "llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle d'ia|intelligence artificielle|machine learning|apprentissage automatique|ia générative",
+  "patterns": [
+   [
+    "contrat|dpa|sous-traitant|clauses contractuelles|évaluation (du|des) fournisseurs?|due diligence|hébergement (en|dans l')(ue|union européenne)|localisation des données"
+   ],
+   [
+    "masqu\\w+|anonymis\\w+|pseudonymis\\w+|minimis\\w+|redact\\w*|sans données personnelles|conservation (nulle|zéro)|zero retention"
+   ]
+  ],
+  "question": "Quelles données quittent votre périmètre vers le fournisseur du modèle, sous quel contrat, et avec quel masquage ?",
+  "alternatives": [
+   [
+    "Masquage des données sensibles avant envoi + contrat de sous-traitance + hébergement UE",
+    "exposition réduite, perte possible de contexte"
+   ],
+   [
+    "Modèle auto-hébergé",
+    "aucune donnée ne sort, coût d'exploitation et de matériel"
+   ]
+  ]
+ },
+ {
+  "id": "AG-60",
+  "title": "Gouvernance IA : limites de l'agent et réponse aux incidents d'IA",
+  "refs": [
+   "EU AI Act art. 73 (incidents graves)",
+   "NIST AI RMF (MANAGE)",
+   "ISO/IEC 42001"
+  ],
+  "requirement": "Les actions de l'agent d'IA sont bornées (périmètre, droits minimaux) et une procédure traite les incidents d'IA (sortie dangereuse, fuite, dérive) avec un point de contact.",
+  "applies_if": "agent|autonome|orchestr\\w+|outil|tool|action|llm|gpt|gemini|mistral|openrouter|agent ia|chatbot|rag(?!\\w)|prompt|modèle d'ia|intelligence artificielle|machine learning|apprentissage automatique|ia générative",
+  "patterns": [
+   [
+    "périmètre|droits minimaux|moindre privilège|liste (blanche|d'autorisation)|actions? autoris\\w+|permissions?"
+   ],
+   [
+    "incident (d'|de l')ia|procédure d'incident|point de contact|notification|retour arrière|rollback|désactivation du modèle"
+   ]
+  ],
+  "question": "Que peut faire l'agent au maximum, et que se passe-t-il le jour où il produit une sortie dangereuse ?",
+  "alternatives": [
+   [
+    "Droits minimaux + liste d'actions autorisées + procédure d'incident IA testée",
+    "dommages limités, demande de maintenir la procédure"
+   ],
+   [
+    "Agent avec les droits du compte de service",
+    "simple, un détournement atteint tout ce que le compte peut faire"
+   ]
+  ]
  }
 ]

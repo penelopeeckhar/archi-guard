@@ -1,15 +1,17 @@
 # Revue d'architecture — vadtd
 
-*Généré le 2026-11-29 — mode **offline** — 49 contrôles applicables (2 non applicables) — recherche : BM25.*
+*Généré le 2026-12-22 — mode **offline** — 58 contrôles applicables (2 non applicables) — recherche : BM25.*
 
 > Ce rapport prépare la revue : il pose des questions et signale des points insuffisamment justifiés. **Il ne remplace pas la décision de l'architecte.**
 
 ## 1. Synthèse
 
-- Couverture documentée (point abordé dans le dossier) : **32/49 (65 %)** — cela ne prouve ni la qualité ni la justification du choix
-- Partiel : 4 — Lacunes déclarées : 0 — Non précisé : 13
+- Couverture documentée (point abordé dans le dossier) : **32/58 (55 %)** — cela ne prouve ni la qualité ni la justification du choix
+- Partiel : 8 — Lacunes déclarées : 0 — Non précisé : 18
 
-**À traiter en priorité :** AG-29 Minimisation et durée de conservation (partiel) ; AG-34 Gestion des fournisseurs et services cloud (partiel) ; AG-35 Politique cryptographique et gestion des clés (partiel) ; AG-51 Sécurité des API (authentification, schéma, versions) (partiel) ; AG-20 Segmentation réseau et refus par défaut (non précisé)
+**À traiter en priorité :** AG-29 Minimisation et durée de conservation (partiel) ; AG-34 Gestion des fournisseurs et services cloud (partiel) ; AG-35 Politique cryptographique et gestion des clés (partiel) ; AG-51 Sécurité des API (authentification, schéma, versions) (partiel) ; AG-55 Gouvernance IA : journalisation et traçabilité des décisions (partiel)
+
+> ⚠️ **Tentative d'injection de prompt détectée dans le dossier** : ligne 25 (révélation du prompt). En mode llm ces lignes sont neutralisées avant l'envoi au modèle ; à faire examiner.
 
 ## 2. Matrice de flux
 
@@ -75,6 +77,15 @@
 | AG-49 | Gestion des erreurs et fuite d'information | OWASP ASVS (erreurs et journalisation), OWASP A05:2021 | ⚪ Non précisé | — | basse |
 | AG-50 | Logique métier et résistance à l'abus | OWASP ASVS (logique métier), OWASP API Top 10 | ✅ Couvert | « Serveur API — limitation de débit : compte verrouillé 15 minutes après 5 échecs, 20 tentatives maximum par IP toutes les 15 minutes. » | moyenne |
 | AG-51 | Sécurité des API (authentification, schéma, versions) | OWASP ASVS (API), OWASP API Top 10 2023 | 🟡 Partiel | « Serveur API — limitation de débit : compte verrouillé 15 minutes après 5 échecs, 20 tentatives maximum par IP toutes les 15 minutes. » | basse |
+| AG-52 | Gouvernance IA : inventaire et classification des risques | EU AI Act art. 6 et annexe III, ISO/IEC 42001 (système de management de l'IA), NIST AI RMF (GOVERN, MAP) | ⚪ Non précisé | — | basse |
+| AG-53 | Gouvernance IA : supervision humaine | EU AI Act art. 14, NIST AI RMF (GOVERN), ISO/IEC 42001 | ⚪ Non précisé | — | basse |
+| AG-54 | Gouvernance IA : qualité et provenance des données | EU AI Act art. 10, NIST AI RMF (MAP), ISO/IEC 42001 | ⚪ Non précisé | — | basse |
+| AG-55 | Gouvernance IA : journalisation et traçabilité des décisions | EU AI Act art. 12, ISO/IEC 42001, NIST AI RMF (MEASURE) | 🟡 Partiel | « Serveur API — journalisation : journal d'audit des connexions, échecs, verrouillages, MFA et modération, conservé 180 jours. » | basse |
+| AG-56 | Gouvernance IA : transparence envers les utilisateurs | EU AI Act art. 50, NIST AI RMF (GOVERN), RGPD art. 13-14 et 22 | ⚪ Non précisé | — | basse |
+| AG-57 | Gouvernance IA : analyse de risques et d'impact avant mise en service | EU AI Act art. 9, NIST AI RMF (MAP), ISO/IEC 42001, RGPD art. 35 (AIPD) | 🟡 Partiel | « vadtd — analyse de risques : un registre de 14 risques (probabilité x impact, risque résiduel) guide les choix de conception. » | basse |
+| AG-58 | Gouvernance IA : évaluation continue (précision, biais, robustesse) | EU AI Act art. 15, NIST AI RMF (MEASURE, MANAGE), ISO/IEC 42001 | ⚪ Non précisé | — | basse |
+| AG-59 | Gouvernance IA : fournisseurs de modèles et données transmises | ISO/IEC 42001 (tiers), RGPD art. 28 et 44-46, NIST AI RMF (GOVERN), EU AI Act art. 25 | 🟡 Partiel | « minimisation, export JSON et suppression du compte en cascade ; » | basse |
+| AG-60 | Gouvernance IA : limites de l'agent et réponse aux incidents d'IA | EU AI Act art. 73 (incidents graves), NIST AI RMF (MANAGE), ISO/IEC 42001 | 🟡 Partiel | « Serveur API — contrôle d'accès : rôle relu dans la base à chaque requête (RBAC), moindre privilège ; » | basse |
 
 ## 4. Questions pour la revue et alternatives
 
@@ -119,6 +130,50 @@
 
 - **Jetons à portée limitée + schéma OpenAPI validé + quotas** — contrôles uniformes, demande de maintenir le schéma
 - **Clé partagée sans validation de schéma** — simple, un secret compromis ouvre tout
+
+*Origine : base de références.*
+
+### AG-55 — Gouvernance IA : journalisation et traçabilité des décisions (partiel)
+
+**Question :** Peut-on reconstituer pourquoi l'IA a rendu telle décision : quel modèle, quel prompt, quelles sources ?
+
+*Constat :* Une partie seulement des éléments attendus est mentionnée.
+
+- **Journal d'audit signé ou chaîné (modèle, version du prompt, sources, sortie)** — reconstitution fiable, volume et données personnelles à gérer
+- **Logs applicatifs standard sans versions ni sources** — simple, insuffisant pour justifier une décision
+
+*Origine : base de références.*
+
+### AG-57 — Gouvernance IA : analyse de risques et d'impact avant mise en service (partiel)
+
+**Question :** Quelle analyse de risques a précédé la mise en service, et quand est-elle refaite ?
+
+*Constat :* Une partie seulement des éléments attendus est mentionnée.
+
+- **Analyse de risques IA + AIPD avant déploiement, revue à chaque version majeure** — anticipation, demande du temps et des compétences
+- **Analyse informelle en cours de projet** — rapide, non reproductible ni auditable
+
+*Origine : base de références.*
+
+### AG-59 — Gouvernance IA : fournisseurs de modèles et données transmises (partiel)
+
+**Question :** Quelles données quittent votre périmètre vers le fournisseur du modèle, sous quel contrat, et avec quel masquage ?
+
+*Constat :* Une partie seulement des éléments attendus est mentionnée.
+
+- **Masquage des données sensibles avant envoi + contrat de sous-traitance + hébergement UE** — exposition réduite, perte possible de contexte
+- **Modèle auto-hébergé** — aucune donnée ne sort, coût d'exploitation et de matériel
+
+*Origine : base de références.*
+
+### AG-60 — Gouvernance IA : limites de l'agent et réponse aux incidents d'IA (partiel)
+
+**Question :** Que peut faire l'agent au maximum, et que se passe-t-il le jour où il produit une sortie dangereuse ?
+
+*Constat :* Une partie seulement des éléments attendus est mentionnée.
+
+- **Droits minimaux + liste d'actions autorisées + procédure d'incident IA testée** — dommages limités, demande de maintenir la procédure
+- **Agent avec les droits du compte de service** — simple, un détournement atteint tout ce que le compte peut faire
 
 *Origine : base de références.*
 
@@ -265,6 +320,61 @@
 
 *Origine : base de références.*
 
+### AG-52 — Gouvernance IA : inventaire et classification des risques (non précisé)
+
+**Question :** Quels systèmes d'IA sont en service, quel est leur niveau de risque et qui en répond ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Registre central des systèmes d'IA avec niveau de risque et propriétaire** — visibilité complète, demande une mise à jour continue
+- **Déclaration au cas par cas par chaque équipe** — léger, angles morts probables (IA fantôme)
+
+*Origine : base de références.*
+
+### AG-53 — Gouvernance IA : supervision humaine (non précisé)
+
+**Question :** Quelles décisions de l'IA sont validées par un humain, et comment l'arrêter ou la contourner en cas de dérive ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Validation humaine obligatoire pour les décisions à impact + bouton d'arrêt** — contrôle fort, ralentit le traitement
+- **Contrôle humain par échantillonnage a posteriori** — rapide, des erreurs passent avant d'être vues
+
+*Origine : base de références.*
+
+### AG-54 — Gouvernance IA : qualité et provenance des données (non précisé)
+
+**Question :** D'où viennent les données du modèle ou du corpus RAG, et comment sont-elles contrôlées (qualité, droits, biais) ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Catalogue des sources avec propriétaire, licence et contrôles de qualité** — traçabilité nette, charge de maintenance
+- **Corpus constitué librement sans suivi de provenance** — rapide, risque juridique et de biais non maîtrisé
+
+*Origine : base de références.*
+
+### AG-56 — Gouvernance IA : transparence envers les utilisateurs (non précisé)
+
+**Question :** Comment l'utilisateur sait-il qu'il parle à une IA, et comment obtient-il un avis humain ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Mention explicite dans l'interface + lien vers un recours humain** — conforme et clair, ajoute un parcours de recours
+- **Mention dans les conditions générales seulement** — peu coûteux, rarement lue donc peu protectrice
+
+*Origine : base de références.*
+
+### AG-58 — Gouvernance IA : évaluation continue (précision, biais, robustesse) (non précisé)
+
+**Question :** Comment mesure-t-on que l'IA reste fiable : quels cas de test, quelles métriques, à quelle fréquence ?
+
+*Constat :* Le texte ne mentionne pas ce point.
+
+- **Jeu de cas annotés + métriques suivies à chaque version et en production** — détection précoce des régressions, coût d'annotation
+- **Vérification manuelle ponctuelle** — peu coûteux, dérives détectées tard
+
+*Origine : base de références.*
+
 ## 5. Décisions humaines
 
 | Point | Décision (retenue / écartée / risque accepté) | Responsable | Date | Justification |
@@ -273,15 +383,25 @@
 | AG-34 | | | | |
 | AG-35 | | | | |
 | AG-51 | | | | |
-| AG-20 | | | | |
-| AG-31 | | | | |
-| AG-32 | | | | |
-| AG-33 | | | | |
+| AG-55 | | | | |
+| AG-57 | | | | |
+| AG-59 | | | | |
+| AG-60 | | | | |
 
 ## 6. Limites de confiance
 
 - **Le rapport ne juge que le texte fourni** : un contrôle « Non précisé » n'est pas forcément absent, il n'est pas documenté.
 - Mode **offline** : détection par motifs et mots-clés, sensible à la formulation (faux négatifs possibles, négations simples seulement).
 - Mode **llm** : chaque citation est vérifiée dans le dossier ; une citation introuvable rétrograde la conclusion en « Non précisé ».
-- La base de références (OWASP Top 10 2021, OWASP LLM, CIS Controls v8, ISO/IEC 27001:2022 Annexe A, RGPD, MITRE ATLAS) est un échantillon ciblé, pas un référentiel exhaustif.
+- La base de références (OWASP Top 10 2021, OWASP LLM, CIS Controls v8, ISO/IEC 27001:2022 Annexe A, RGPD, MITRE ATLAS, EU AI Act, NIST AI RMF, ISO/IEC 42001) est un échantillon ciblé, pas un référentiel exhaustif.
 - Les alternatives proposées sont des pistes argumentées à discuter, pas des recommandations.
+
+## 7. Trace d'exécution des agents
+
+| Agent | Durée (ms) | Détail |
+|---|---|---|
+| Extractor | 4.8 | sentences = 39, flows = 6, injections = 1, masked = 0 |
+| Retrieval | 0.4 | controls = 58, method = BM25 |
+| Judge | 23.3 | verdicts = 58 |
+| Verifier | 0.6 | corrected = 0 |
+| Challenger | 0.0 | challenges = 26 |
